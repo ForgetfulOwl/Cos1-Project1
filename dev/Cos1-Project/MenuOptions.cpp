@@ -69,29 +69,29 @@ void Menu::Pause()
 	}
 }
 
-void Menu::StartGame()
+bool Menu::StartGame()
 {
 	Story::LoadPrologue();
 
 	Story::LoadIntro();
 
 	Story::TalkWithJeremy();
-	bool firstDay = true;
-
-	while (firstDay)
-	{
-		Day day
-	}
-
+	
+	return true;
 }
 
-void Menu::Night1()
-{
-
-}
-//TODO method/function unknown where needed
-
-//void Menu::LoadPrologue()
+//void Menu::DaySelector()
 //{
-//	std::cout << ""
+//	Day currentDay;
+//
+//	if (StartGame())
+//	{
+//		currentDay.GetDay(1);
+//	}
+//	else
+//	{
+//		//Read i/o file for correct day to load
+//	}
 //}
+
+

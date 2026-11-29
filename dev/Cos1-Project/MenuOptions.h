@@ -13,8 +13,8 @@ namespace Menu
 
 	void Pause();
 
-	void StartGame();
+	bool StartGame();
 
-	void Night1();
+	//void DaySelector();
 }
 

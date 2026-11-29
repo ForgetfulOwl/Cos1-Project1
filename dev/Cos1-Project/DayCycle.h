@@ -5,24 +5,22 @@
 
 class Day
 {
-private:
-	std::string dayOfWeek;
+public:
+	static std::vector<std::string> dayOfWeek;
 
 	//String to be used to display short sentence on weather and enviornment at each chapter start
-	std::string timeOfDay;
+	static std::vector<std::string> timeOfDay;
+	
 
-public:
+	static void DisplayDay(unsigned int day);
 
-	std::string GetDay();
+	//std::string GetTime();
 
-	std::string GetTime();
+	//void SetTime(std::string time);
 
-	void SetTime(std::string time);
+	//void SetDay(std::string day);
 
-	void SetDay(std::string day);
-};
-
-class Days
-{
+	//void FirstDay();
 
 };
+

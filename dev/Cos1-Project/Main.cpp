@@ -1,18 +1,21 @@
 #include "MenuOptions.h"
 #include <iostream>
 #include "Story.h"
+#include "DayCycle.h"
+#include "TaskList.h"
+
 
 
 int main()
 {
+    bool menuRunning = true;
     bool gameRunning = true;
-   
-    
-    while (gameRunning)
+
+    while (menuRunning)
     {
 
     //Introduce the cinema, give a strange catch phrase that sounds alarming but also not.
-    std::string welcomeMessage = "\t\t|----- Welcome To Kaspers Line Drivein Cinema -----|";
+    std::string welcomeMessage = "\t\t\t|----- Welcome To Kaspers Line Drivein Cinema -----|";
     std::string cinemaCatchPhrase = " When The Sun is Down, The Only Cinema Escape That Plays Under The Stars! ";
     std::string dummy;
 
@@ -32,7 +35,7 @@ int main()
             std::cout << std::string(5, '\n');
             Menu::StartGame();
 
-            gameRunning = false;
+            menuRunning = false;
             break;
 
         case 2:  std::cout << "Choice 2 Was Selected\n";
@@ -42,11 +45,44 @@ int main()
             break;
 
         case 4: std::cout << "Choice 4 Was Selected\n";
-            gameRunning = false;
+            menuRunning = false;
             break;
 
         }
 
+    }
+
+    while (gameRunning)
+    {
+        Day::DisplayDay(1);
+       
+        Task::DisplayTaskList(1);
+        Menu::Pause();
+
+        unsigned int taskChoice = Menu::GetMenuChoice(1, 3);
+        switch (taskChoice)
+        {
+        case 1: 
+
+        case 2:
+
+        case 3:
+
+        }
+        gameRunning = false;
+        //TODO First day object to hold the day of the week and the time of day as a string
+
+        //TODO have task list of 4 tasks that start at 9pm in game.
+
+        //TODO have descriptions and interaction dialogue as task is progressed
+
+        //TODO Create Abnormal interaction that can randomly occur
+
+        //TODO create rules to follow
+
+        //TODO make rules accessible whenever
+
+        
     }
 
 }

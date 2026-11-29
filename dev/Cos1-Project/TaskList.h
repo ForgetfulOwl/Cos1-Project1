@@ -5,38 +5,44 @@
 
 //meant to create individual tasks
 class Task
-{
-private:
+{public:
+	
+	static std::vector<std::string> taskListDefaultName;
+
 	//Gives a description of what the task is short and sweet
-	std::string taskDescription;
+	static std::vector<std::string> taskListDefaultDescription;
+
 	//gives wether or not the task is done 
-	bool taskComplete = false;
+	static bool taskComplete;
 
-public:
-	//Getter
-	std::string GetDescription() const;
 
-	bool IsCompleted() const;
+	////Getter
+	
+	static void DisplayTaskList(unsigned int day);
+	
+	//std::string GetDescription() const;
 
-	void SetDescription(const std::string& desc);
+	//bool IsCompleted() const;
 
-	void SetCompleted(bool result);
+	//void SetDescription(const std::string& desc);
+
+	//void SetCompleted(bool result);
 
 
 
 };
 
 //meant to hold all of the tasks created
-class TaskList
-{
-private:
-	//store tasks for user
-	std::vector<Task> taskList;
-
-public:
-
-	void AddTask();
-
-	std::vector<Task> GetTasks() const;
-
-};
+//class TaskList
+//{
+//private:
+//	//store tasks for user
+//	std::vector<Task> taskList;
+//
+//public:
+//
+//	void AddTask();
+//
+//	std::vector<Task> GetTasks() const;
+//
+//};
