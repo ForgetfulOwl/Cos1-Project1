@@ -15,8 +15,8 @@ int main()
     {
 
     //Introduce the cinema, give a strange catch phrase that sounds alarming but also not.
-    std::string welcomeMessage = "\t\t\t|----- Welcome To Kaspers Line Drivein Cinema -----|";
-    std::string cinemaCatchPhrase = " When The Sun is Down, The Only Cinema Escape That Plays Under The Stars! ";
+    std::string welcomeMessage = "\t\t\t|----- Welcome To Kasper's Line Drive-in Cinema -----|";
+    std::string cinemaCatchPhrase = " When The Sun Goes Down, Your Last Escape Under The Stars!";
     std::string dummy;
 
     std::cout << welcomeMessage << "\n\n" << "\t~~~~~" << cinemaCatchPhrase << "~~~~~" << "\n\n(Press Enter To Start)" << std::endl;
@@ -57,17 +57,17 @@ int main()
         Day::DisplayDay(1);
        
         Task::DisplayTaskList(1);
-        Menu::Pause();
+        //Menu::Pause();
 
         unsigned int taskChoice = Menu::GetMenuChoice(1, 3);
         switch (taskChoice)
         {
-        case 1: 
-
-        case 2:
-
-        case 3:
-
+        case 1: std::cout << "Choice 1 has been selected";
+            break;
+        case 2: std::cout << "Choice 2 has been selected";
+            break;
+        case 3:std::cout << "Choice 3 has been selected";
+            break;
         }
         gameRunning = false;
         //TODO First day object to hold the day of the week and the time of day as a string
