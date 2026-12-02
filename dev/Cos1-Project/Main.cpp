@@ -46,6 +46,7 @@ int main()
 
         case 4: std::cout << "Choice 4 Was Selected\n";
             menuRunning = false;
+            gameRunning = false;
             break;
 
         }
