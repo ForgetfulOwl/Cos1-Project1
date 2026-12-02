@@ -17,6 +17,15 @@ void Task::DisplayTaskList(unsigned int day)
 	}
 }
 
+//void Task::StartTaskFromList(unsigned int userchoice)
+//{
+//	std::cout << taskListDefaultName[userchoice];
+//	switch (userchoice)
+//	{
+//	case 1:
+//	}
+//}
+
 
 
 
@@ -27,21 +36,28 @@ void Task::DisplayTaskList(unsigned int day)
 //{
 //    return taskDescription;
 //}
-//
-//bool Task::IsCompleted() const
-//{
-//    return taskComplete;
-//}
+
+//TODO
+void Task::IsCompleted()
+{
+	//if the task is done set check box to done
+	if (int x = 0)
+	{
+		std::string checkbox = "[X]";
+	}
+	else
+	{
+		std::cout << "Task is not yet completed";
+	}
+}
+
 //
 //void Task::SetDescription(const std::string& desc)
 //{
 //    taskDescription = desc;
 //}
-//
-//void Task::SetCompleted(bool result)
-//{
-//    taskComplete = result;
-//}
+
+
 //
 //
 //

@@ -36,9 +36,30 @@ void Story::DisplayTaskList()
 void Story::TalkWithJeremy()
 {
 	//starts the game and gives the rules the first time followed by tasks for the night
-	std::cout << "After a short walk to the office. I found Jeremy pouring a cup of coffee for himself. He noticed me enter the office and introduced himself. \n\n\tHello you must be Patrick. For today we have a few tasks for you, including cleaning up trash left in the 5th aisle, tightening a loose speaker fixture in aisle 2, and helping Stephanie load movies into the projectior after each show. \n\n\tAfter handing me a printed paper list. I Thanked him and walked out of the office closing the door behind me.\n\n\t Ok Lets Do This, I told myself as customers started lining up at the entry gate, Filing in.\n\n\t The Night Has Started..." << std::endl;
+	std::cout << "After a short walk to the office. I found Jeremy pouring a cup of coffee for himself. He noticed me enter the office and introduced himself. \n\n\tHello you must be Patrick. For today we have a few tasks for you, including cleaning up trash left in the 5th aisle, tightening a loose speaker fixture in aisle 2, and helping Stephanie load movies into the projectior after each movie finishes. \n\n\tAfter handing me a printed paper list. I Thanked him and walked out of the office closing the door behind me.\n\n\t Ok Lets Do This, I told myself as I watched customer vehicles lined up outside the entry gate slowly start filing in.\n\n\t The Night Has Started..." << std::endl;
 
 	std::cout << "\n-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~\n" << "\n\n(Press Enter To Continue)";
 	Menu::Pause();
 	Menu::ScreenBuffer();
+}
+
+void Story::MeetStephanie()
+{
+	std::cout << "Just then the projection booth lit up. Flooding the screen with white light. That is probably where Stephanie works, I should check if she needs anything and intoduce myself.";
+}
+
+void Story::TakeOutGarbage()
+{
+	std::cout << " I started collecting the garbage bags from the concession stand, the nearby picnic tables, and the restrooms.\n\n ";
+	Menu::TestOfFate();
+
+	
+}
+
+void Story::RetrieveMovieReel()
+{
+}
+
+void Story::CheckWithCustomer()
+{
 }

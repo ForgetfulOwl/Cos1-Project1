@@ -23,18 +23,24 @@ unsigned int Menu::GetMenuChoice(unsigned int min, unsigned int max)
 	{
 		//variable to store the input from user to compare and validate if its a menu option
 		std::getline(std::cin, checker);
-		unsigned int stringVal = std::stoi(checker);
+		unsigned int stringVal = 0;
+
+		try {
+			stringVal = std::stoi(checker);
+			}
+
+		catch(...)
+			{
+			std::cout << " Incorrect Menu Choice, Try Picking One Of The Options In The Menu This Time " << std::endl;
+			}
+
 		if (stringVal >= min && stringVal <= max)
 		{
 
 			return stringVal;
 		}
 
-		else
-		{
-			std::cout << " Incorrect Menu Choice, Try Picking One Of The Options In The Menu This Time " << std::endl;
-			continue;
-		}
+		
 	}
 }
 
@@ -77,7 +83,35 @@ bool Menu::StartGame()
 
 	Story::TalkWithJeremy();
 	
+
 	return true;
+}
+
+void Menu::StartTask(unsigned int userchoice)
+{
+
+}
+
+bool Menu::TestOfFate()
+{
+	unsigned int testOfFate = rand() % 10 + 1;
+	bool yourDestinedCourse = false;
+	std::cout << "the random draw is: " << testOfFate << std::endl;
+
+	if (testOfFate < 4 || testOfFate > 7)
+	{
+		//Unlucky
+		std::cout << "Your Luck Has Ended";
+		yourDestinedCourse = true;
+	}
+
+	else
+	{
+		//Lucky
+		std::cout << "Your Luck Is Pushing. How Long Till Its Gone?";
+	}
+
+	return yourDestinedCourse;
 }
 
 //void Menu::DaySelector()

@@ -19,14 +19,12 @@ class Task
 	////Getter
 	
 	static void DisplayTaskList(unsigned int day);
+
 	
-	//std::string GetDescription() const;
 
-	//bool IsCompleted() const;
+	void IsCompleted();
 
-	//void SetDescription(const std::string& desc);
 
-	//void SetCompleted(bool result);
 
 
 

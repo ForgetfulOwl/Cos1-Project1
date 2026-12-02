@@ -3,11 +3,13 @@
 #include "Story.h"
 #include "DayCycle.h"
 #include "TaskList.h"
-
+#include <ctime>
 
 
 int main()
 {
+    srand(time(0));
+
     bool menuRunning = true;
     bool gameRunning = true;
 
@@ -59,15 +61,21 @@ int main()
        
         Task::DisplayTaskList(1);
         //Menu::Pause();
-
         unsigned int taskChoice = Menu::GetMenuChoice(1, 3);
+
         switch (taskChoice)
         {
-        case 1: std::cout << "Choice 1 has been selected";
+        case 1:
+            std::cout << "\n I Decided to " << Task::taskListDefaultName[taskChoice];
+            Story::TakeOutGarbage();
             break;
-        case 2: std::cout << "Choice 2 has been selected";
+
+        case 2: std::cout << "\n I Decided to " << Task::taskListDefaultName[taskChoice];
+            Story::RetrieveMovieReel();
             break;
-        case 3:std::cout << "Choice 3 has been selected";
+
+        case 3: std::cout << "\n I Decided to " << Task::taskListDefaultName[taskChoice];
+            Story::CheckWithCustomer();
             break;
         }
         gameRunning = false;
