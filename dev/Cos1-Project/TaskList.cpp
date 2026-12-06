@@ -2,9 +2,9 @@
 #include "MenuOptions.h"
 
 
-std::vector<std::string> Task::taskListDefaultName = { "default", "Take Out Garbage", "Retrieve Movie Reel", "Check With Customer"};
+std::vector<std::string> Task::taskListDefaultName = { "default", "Take Out Garbage", "Fix Speaker Boxes", "Check With Customer"};
 
-std::vector<std::string> Task::taskListDefaultDescription = { "default", "Change out garabges located around parking area. When collected dispose of them in the \t\t\t\t dumpster loacted behind the main office building.\n", "Get to the storage shed and locate the movie stephanie asked for.\n", "Go to the customers car and see what they need"};
+std::vector<std::string> Task::taskListDefaultDescription = { "default", "Change out garabges located around parking area. When collected dispose of them in the dumpster loacted behind \t\tthe main office building.\n", "Perform maintenace on the spearker boxes in the aisle ways.\n", "Go to the customers car and see what they need"};
 
 std::vector<bool> Task::taskComplete = { false, false, false, false };
 
@@ -14,7 +14,9 @@ void Task::DisplayTaskList(unsigned int day)
 
 	for (int i = 1; i < taskListDefaultName.size(); i++)
 	{
-		std::cout << i << ") " << taskListDefaultName[i] << taskComplete[i] << "\t ~" << taskListDefaultDescription[i] << '\n' << std::endl;
+		std::string status = "";
+		status = taskComplete[i] ? " [X]" : " [O]";
+		std::cout << i << ") " << taskListDefaultName[i] << status << "\t\n\t ~" << taskListDefaultDescription[i] << '\n' << std::endl;
 
 	}
 	Menu::ScreenBuffer();

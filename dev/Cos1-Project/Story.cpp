@@ -55,13 +55,13 @@ void Story::MeetStephanie()
 bool Story::TakeOutGarbage()
 {
 	bool taskFinished = false;
-	std::cout << " I started collecting the garbage bags from the concession stand, the nearby picnic tables, and the restrooms. Bringing each bag to the dumpster behind the main office building.\n\n ";
+	std::cout << ") I started collecting the garbage bags from the concession stand, the nearby picnic tables, \t\tand the restrooms. Bringing each bag to the dumpster behind the main office building.\n\n ";
 	bool direction = Menu::TestOfFate();
 	if (direction)
 	{
 		//Unlucky
-		std::cout << "As i picked up the last garbage bag hanging it over my shoulder. I felt it move... That caught me off guard. I didnt know what to do at first.\n\n" << std::endl;
-		
+		std::cout << "As i picked up the last garbage bag hanging it over my shoulder. I felt it move... That caught me off guard. I didnt know what to do at first.\n\n Before i could react the bag shook on my shoulder and i dropped it. It made a thud as it hit the ground. transfixed on the bag I watched it wrestle slightly with the plastic. (if i made the right choice than this is where things would happen)" << std::endl;
+		taskFinished = true;
 	}
 	else
 	{
@@ -75,11 +75,43 @@ bool Story::TakeOutGarbage()
 	return taskFinished;
 }
 
-//void Story::RetrieveMovieReel()
-//{
+bool Story::FixSpeakerBox()
+{
+	bool taskFinished = false;
+	int randomCar = rand() % 5 + 1;
+	std::string carType;
+	if (randomCar < 2)
+	{
+		carType = "Purple car, Hard to see though its definetly an SUV. ";
+	}
+	else
+	{
+		carType = "White sedan, looked like a full family that came to see the movie together. ";
+	}
+
+	std::cout << ") I made my way to the office and checked with Jerremy what aisle speaker boxes needed maintanance or repair. After he explained which ones, I went to the storage shed and grabbed a temporary speaker and a wireless receiver.\t\n\n Aisle 4, and Aisle 13 are the ones that normally have trouble Jerremy said, They sound distorted or stop working completely. They have had multiple electricians look into it multiple times and each each one couldint explian what was happening.\t\n\n Aisle 4 was easy enough the car next to it was this " << carType << "The speaker next to it was the one that needed the temporary speaker and would be fixed next week according to Jerremy.\t\n\n Heading towards aisle 13 and going behind the cars as the movie played the vehicle parked by the speaker was a black mustang I think its called. Anyway This speaker gave off a distorted sound.\n" << std::endl;
+
+	bool direction = Menu::TestOfFate();
+	if (direction)
+	{
+		//Unlucky
+		std::cout << "The sound coming from the speaker suddenly went high pitch and the sound was piercing to my ears. Before I could unplug it the speaker popped giving off a small bit of smoke. Which was pretty alarming. The black car next to me rolled its window down...(if i made the right choice than this is where things would happen)" << std::endl;
+		taskFinished = true;
+	}
+	else
+	{
+		//Lucky
+		std::cout << "The sound coming from the speaker luckily didnt sound like anything and just a weird noise. I unplugged the speaker from the rest of the pole box. Connected the recevier I brought with and placed the portable speaker on the pole. who ever was in the black car ddint say or do anything so I left it there and returned to the office area." << std::endl;
+
+		taskFinished = true;
+	}
+	Task::taskComplete[2] = true;
+	Menu::ScreenBuffer();
+	Menu::ScreenBuffer();
+	return taskFinished;
+
+}
 //
-//}
-//
-//void Story::CheckWithCustomer()
+//bool Story::CheckWithCustomer()
 //{
 //}

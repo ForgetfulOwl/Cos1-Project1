@@ -72,27 +72,53 @@ int main()
             {
             case 1:
             {
-                std::cout << "\n I Decided to " << Task::taskListDefaultName[taskChoice];
-                bool taskCompleted = Story::TakeOutGarbage();
-                if (taskCompleted) { chapterMainTask++; }
-                Menu::Pause();
+                if (Task::taskComplete[1] == true)
+                {
+                    std::cout << "This Task Has Already Been Completed. Choose Another Task." << std::endl;
+                }
+                else
+                {
+                
+                    std::cout << "\n I Decided to " << Task::taskListDefaultName[taskChoice];
+                    bool taskCompleted = Story::TakeOutGarbage();
+                    if (taskCompleted) { chapterMainTask++; }
+                    Menu::Pause();
+
+                }
                 break;
             }
 
             case 2:
             {
-                std::cout << "\n I Decided to " << Task::taskListDefaultName[taskChoice];
-                /*bool taskCompleted1 = Story::RetrieveMovieReel();
-                if (taskCompleted1) { chapterMainTask++; }*/
+
+                if (Task::taskComplete[2] == true)
+                {
+                    std::cout << "This Task Has Already Been Completed. Choose Another Task." << std::endl;
+                }
+                else
+                {
+                    std::cout << "\n I Decided to " << Task::taskListDefaultName[taskChoice];
+                    bool taskCompleted1 = Story::FixSpeakerBox();
+                    if (taskCompleted1) { chapterMainTask++; }
+                    Menu::Pause();
+                }
                 break;
             }
 
             case 3:
             {
-                std::cout << "\n I Decided to " << Task::taskListDefaultName[taskChoice];
-                /* bool taskCompleted2 = Story::CheckWithCustomer();
-                if (taskCompleted2) { chapterMainTask++; }*/
-                break;
+
+                /*if (Task::taskComplete[3] == true)
+                {
+                    std::cout << "This Task Has Already Been Completed. Choose Another Task." << std::endl;
+                }
+                else
+                {
+                    std::cout << "\n I Decided to " << Task::taskListDefaultName[taskChoice];
+                    bool taskCompleted2 = Story::CheckWithCustomer();
+                    if (taskCompleted2) { chapterMainTask++; }
+                }
+                break;*/
             }
             }
         

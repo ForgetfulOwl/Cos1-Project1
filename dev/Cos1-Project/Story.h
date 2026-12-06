@@ -24,7 +24,7 @@ public:
 	 //default tasks to be used each day
 	 static bool TakeOutGarbage();
 
-	 static bool RetrieveMovieReel();
+	 static bool FixSpeakerBox();
 
 	 static bool CheckWithCustomer();
 };
