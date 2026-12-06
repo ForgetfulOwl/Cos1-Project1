@@ -22,10 +22,10 @@ public:
 	 static void MeetStephanie();
 
 	 //default tasks to be used each day
-	 static void TakeOutGarbage();
+	 static bool TakeOutGarbage();
 
-	 static void RetrieveMovieReel();
+	 static bool RetrieveMovieReel();
 
-	 static void CheckWithCustomer();
+	 static bool CheckWithCustomer();
 };
 

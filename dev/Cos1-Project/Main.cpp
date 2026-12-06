@@ -8,7 +8,7 @@
 
 int main()
 {
-    srand(time(0));
+    srand(static_cast<unsigned int>(time(nullptr)));
 
     bool menuRunning = true;
     bool gameRunning = true;
@@ -57,27 +57,56 @@ int main()
 
     while (gameRunning)
     {
-        Day::DisplayDay(1);
-       
-        Task::DisplayTaskList(1);
-        //Menu::Pause();
-        unsigned int taskChoice = Menu::GetMenuChoice(1, 3);
+        bool taskMenuRunning = true;
+        unsigned int chapterMainTask = 0;
 
-        switch (taskChoice)
+        while (taskMenuRunning)
         {
-        case 1:
-            std::cout << "\n I Decided to " << Task::taskListDefaultName[taskChoice];
-            Story::TakeOutGarbage();
-            break;
+            Day::DisplayDay(1);
 
-        case 2: std::cout << "\n I Decided to " << Task::taskListDefaultName[taskChoice];
-            Story::RetrieveMovieReel();
-            break;
+            Task::DisplayTaskList(1);
 
-        case 3: std::cout << "\n I Decided to " << Task::taskListDefaultName[taskChoice];
-            Story::CheckWithCustomer();
-            break;
+            unsigned int taskChoice = Menu::GetMenuChoice(1, 3);
+
+            switch (taskChoice)
+            {
+            case 1:
+            {
+                std::cout << "\n I Decided to " << Task::taskListDefaultName[taskChoice];
+                bool taskCompleted = Story::TakeOutGarbage();
+                if (taskCompleted) { chapterMainTask++; }
+                Menu::Pause();
+                break;
+            }
+
+            case 2:
+            {
+                std::cout << "\n I Decided to " << Task::taskListDefaultName[taskChoice];
+                /*bool taskCompleted1 = Story::RetrieveMovieReel();
+                if (taskCompleted1) { chapterMainTask++; }*/
+                break;
+            }
+
+            case 3:
+            {
+                std::cout << "\n I Decided to " << Task::taskListDefaultName[taskChoice];
+                /* bool taskCompleted2 = Story::CheckWithCustomer();
+                if (taskCompleted2) { chapterMainTask++; }*/
+                break;
+            }
+            }
+        
         }
+
+        if (chapterMainTask == 1)
+        {
+            std::cout << "Chapter task triggered. value is 1";
+            //Run chapter interruption
+        }
+
+
+
+
         gameRunning = false;
         //TODO First day object to hold the day of the week and the time of day as a string
 

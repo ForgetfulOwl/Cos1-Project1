@@ -3,6 +3,9 @@
 #include <iostream>
 #include "MenuOptions.h"
 #include "Story.h"
+#include "TaskList.h"
+
+
 
 void Story::LoadPrologue()
 {
@@ -45,21 +48,38 @@ void Story::TalkWithJeremy()
 
 void Story::MeetStephanie()
 {
+	//TODO Needs more story and something happening
 	std::cout << "Just then the projection booth lit up. Flooding the screen with white light. That is probably where Stephanie works, I should check if she needs anything and intoduce myself.";
 }
 
-void Story::TakeOutGarbage()
+bool Story::TakeOutGarbage()
 {
-	std::cout << " I started collecting the garbage bags from the concession stand, the nearby picnic tables, and the restrooms.\n\n ";
-	Menu::TestOfFate();
-
-	
+	bool taskFinished = false;
+	std::cout << " I started collecting the garbage bags from the concession stand, the nearby picnic tables, and the restrooms. Bringing each bag to the dumpster behind the main office building.\n\n ";
+	bool direction = Menu::TestOfFate();
+	if (direction)
+	{
+		//Unlucky
+		std::cout << "As i picked up the last garbage bag hanging it over my shoulder. I felt it move... That caught me off guard. I didnt know what to do at first.\n\n" << std::endl;
+		
+	}
+	else
+	{
+		std::cout << "As i picked up the last garbage bag hanging it over my shoulder. I wiped a bead of sweat dripping down my face. I didnt even realize I had broken a sweat, I tossed the bag in the open dumpster and swung the lid shut.\n\n" << std::endl;
+		taskFinished = true;
+			
+	}
+	Task::taskComplete[1] = true;
+	Menu::ScreenBuffer();
+	Menu::ScreenBuffer();
+	return taskFinished;
 }
 
-void Story::RetrieveMovieReel()
-{
-}
-
-void Story::CheckWithCustomer()
-{
-}
+//void Story::RetrieveMovieReel()
+//{
+//
+//}
+//
+//void Story::CheckWithCustomer()
+//{
+//}

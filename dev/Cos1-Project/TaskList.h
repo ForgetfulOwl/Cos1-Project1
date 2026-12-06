@@ -13,7 +13,7 @@ class Task
 	static std::vector<std::string> taskListDefaultDescription;
 
 	//gives wether or not the task is done 
-	static bool taskComplete;
+	static std::vector<bool> taskComplete;
 
 
 	////Getter

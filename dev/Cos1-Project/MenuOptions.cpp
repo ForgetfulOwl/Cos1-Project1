@@ -95,23 +95,23 @@ void Menu::StartTask(unsigned int userchoice)
 bool Menu::TestOfFate()
 {
 	unsigned int testOfFate = rand() % 10 + 1;
-	bool yourDestinedCourse = false;
+	bool resultingFate = false;
 	std::cout << "the random draw is: " << testOfFate << std::endl;
 
 	if (testOfFate < 4 || testOfFate > 7)
 	{
 		//Unlucky
-		std::cout << "Your Luck Has Ended";
-		yourDestinedCourse = true;
+		std::cout << "Your Luck Has Ended ";
+		resultingFate = true;
 	}
 
 	else
 	{
 		//Lucky
-		std::cout << "Your Luck Is Pushing. How Long Till Its Gone?";
+		std::cout << "Your Luck Is Pushing. How Long Till Its Gone? ";
 	}
 
-	return yourDestinedCourse;
+	return resultingFate;
 }
 
 //void Menu::DaySelector()
