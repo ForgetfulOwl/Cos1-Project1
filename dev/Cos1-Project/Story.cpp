@@ -39,7 +39,7 @@ void Story::DisplayTaskList()
 void Story::TalkWithJeremy()
 {
 	//starts the game and gives the rules the first time followed by tasks for the night
-	std::cout << "After a short walk to the office. I found Jeremy pouring a cup of coffee for himself. He noticed me enter the office and introduced himself. \n\n\tHello you must be Patrick. For today we have a few tasks for you, including cleaning up trash left in the 5th aisle, tightening a loose speaker fixture in aisle 2, and helping Stephanie load movies into the projectior after each movie finishes. \n\n\tAfter handing me a printed paper list. I Thanked him and walked out of the office closing the door behind me.\n\n\t Ok Lets Do This, I told myself as I watched customer vehicles lined up outside the entry gate slowly start filing in.\n\n\t The Night Has Started..." << std::endl;
+	std::cout << "After a short walk to the office. I found Jeremy pouring a cup of coffee for himself. He noticed me enter the office and introduced himself. \n\n\tHello you must be Patrick. For today we have a few tasks for you, including cleaning up trash left in the 5th aisle, tightening a loose speaker fixture in aisle 2, and helping Stephanie load movies into the projectior after each movie finishes. \n\n\tAfter handing me a printed paper list. I Thanked him and walked out of the office closing the door behind me.\n\n Ok Lets Do This, I told myself as I watched customer vehicles lined up outside the entry gate slowly start filing in.\n\n\t The Night Has Started..." << std::endl;
 
 	std::cout << "\n-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~\n" << "\n\n(Press Enter To Continue)";
 	Menu::Pause();

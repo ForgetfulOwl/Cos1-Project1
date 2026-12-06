@@ -96,19 +96,19 @@ bool Menu::TestOfFate()
 {
 	unsigned int testOfFate = rand() % 10 + 1;
 	bool resultingFate = false;
-	std::cout << "the random draw is: " << testOfFate << std::endl;
+	std::cout << "(Testing Method: the random draw is: " << testOfFate << ")\n" << std::endl;
 
 	if (testOfFate < 4 || testOfFate > 7)
 	{
 		//Unlucky
-		std::cout << "Your Luck Has Ended ";
+		std::cout << " Result: Your Luck Has Ended!\n " << std::endl;
 		resultingFate = true;
 	}
 
 	else
 	{
 		//Lucky
-		std::cout << "Your Luck Is Pushing. How Long Till Its Gone? ";
+		std::cout << "Result: Your Luck Is Pushing. How Long Till Its Gone?\n " << std::endl;
 	}
 
 	return resultingFate;
