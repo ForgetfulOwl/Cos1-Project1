@@ -3,11 +3,13 @@
 #include "Story.h"
 #include "DayCycle.h"
 #include "TaskList.h"
-
+#include <ctime>
 
 
 int main()
 {
+    srand(static_cast<unsigned int>(time(nullptr)));
+
     bool menuRunning = true;
     bool gameRunning = true;
 
@@ -46,6 +48,7 @@ int main()
 
         case 4: std::cout << "Choice 4 Was Selected\n";
             menuRunning = false;
+            gameRunning = false;
             break;
 
         }
@@ -54,21 +57,82 @@ int main()
 
     while (gameRunning)
     {
-        Day::DisplayDay(1);
-       
-        Task::DisplayTaskList(1);
-        //Menu::Pause();
+        bool taskMenuRunning = true;
+        unsigned int chapterMainTask = 0;
 
-        unsigned int taskChoice = Menu::GetMenuChoice(1, 3);
-        switch (taskChoice)
+        while (taskMenuRunning)
         {
-        case 1: std::cout << "Choice 1 has been selected";
-            break;
-        case 2: std::cout << "Choice 2 has been selected";
-            break;
-        case 3:std::cout << "Choice 3 has been selected";
-            break;
+            Day::DisplayDay(1);
+
+            Task::DisplayTaskList(1);
+
+            unsigned int taskChoice = Menu::GetMenuChoice(1, 3);
+
+            switch (taskChoice)
+            {
+            case 1:
+            {
+                if (Task::taskComplete[1] == true)
+                {
+                    std::cout << "This Task Has Already Been Completed. Choose Another Task." << std::endl;
+                }
+                else
+                {
+                
+                    std::cout << "\n I Decided to " << Task::taskListDefaultName[taskChoice];
+                    bool taskCompleted = Story::TakeOutGarbage();
+                    if (taskCompleted) { chapterMainTask++; }
+                    Menu::Pause();
+
+                }
+                break;
+            }
+
+            case 2:
+            {
+
+                if (Task::taskComplete[2] == true)
+                {
+                    std::cout << "This Task Has Already Been Completed. Choose Another Task." << std::endl;
+                }
+                else
+                {
+                    std::cout << "\n I Decided to " << Task::taskListDefaultName[taskChoice];
+                    bool taskCompleted1 = Story::FixSpeakerBox();
+                    if (taskCompleted1) { chapterMainTask++; }
+                    Menu::Pause();
+                }
+                break;
+            }
+
+            case 3:
+            {
+
+                /*if (Task::taskComplete[3] == true)
+                {
+                    std::cout << "This Task Has Already Been Completed. Choose Another Task." << std::endl;
+                }
+                else
+                {
+                    std::cout << "\n I Decided to " << Task::taskListDefaultName[taskChoice];
+                    bool taskCompleted2 = Story::CheckWithCustomer();
+                    if (taskCompleted2) { chapterMainTask++; }
+                }
+                break;*/
+            }
+            }
+        
         }
+
+        if (chapterMainTask == 1)
+        {
+            std::cout << "Chapter task triggered. value is 1";
+            //Run chapter interruption
+        }
+
+
+
+
         gameRunning = false;
         //TODO First day object to hold the day of the week and the time of day as a string
 

@@ -15,6 +15,8 @@ namespace Menu
 
 	bool StartGame();
 
-	//void DaySelector();
+	void StartTask(unsigned int userchoice);
+
+	bool TestOfFate();
 }
 

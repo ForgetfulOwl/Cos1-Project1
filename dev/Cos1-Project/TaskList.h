@@ -13,20 +13,18 @@ class Task
 	static std::vector<std::string> taskListDefaultDescription;
 
 	//gives wether or not the task is done 
-	static bool taskComplete;
+	static std::vector<bool> taskComplete;
 
 
 	////Getter
 	
 	static void DisplayTaskList(unsigned int day);
+
 	
-	//std::string GetDescription() const;
 
-	//bool IsCompleted() const;
+	void IsCompleted();
 
-	//void SetDescription(const std::string& desc);
 
-	//void SetCompleted(bool result);
 
 
 
