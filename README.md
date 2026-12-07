@@ -16,8 +16,22 @@ The interactions size may change. but the current standing is 3 choices with 1 n
 -I have created the working start menu and created the menu made for Chores/Tasks that need to be accomplished each "day" in the game. Next I need each task object to be flushed out for a minimum of 3 tasks that will be default and be filler for later on when i want to change the details. Using the classes I set up for day cycle, task list, and story segments, is an accomplishment and gives me a strong base for adding elements later on. Thanks again for the feedback and replies!
 
 ### Week 2
+Overview:  
+-Worked on the gameplay and how it is meant to flow.  
+--Added a task menu that will loop until all tasks are set finished upon completion. Which will follow through for each day when I get more days added.  
+-Added and edited my Task List class to include a vector of bools to store the state of each task in a day. Making sure the list can be changed and modified depending on the day (when i add more days)  
+--Along with a ternary statement to show a symbol for tasks completed or not. to display depending on that data state. 
 
-My next stand up will go here...
+Challenges:  
+-Creating the task list completed or not setting was tough at first as i had the value hardcoded and had to determine how that would be handled. I settled on a check while the string is getting written to include the check as a variable to be modified which solved that.  
+-Once I created my day interruption method I had to determine how that would work. So once I decided it would activate after a set amount of tasks.  
+-I plan to work on the Interruption event itself to be a bigger part of the day and include multiple dialogue choices and prompts that will eventually determine the path the user will take after getting through it. 
+
+Accomplishments:  
+-Getting the task menu figured out and the process of how the user experiences the tasks and it keeps active state of what is finished and progress is a huge win. This will be reused each day and is a core part of the game ![:partying_face:](https://discord.com/assets/051752c90c96621c.svg) -Getting a rough draft of the story the first day is a huge help as well. This provides me a path to have the story follow which will help me be more decisive of the story ha.
+
+Next Steps:  
+-The first day will be done when I have the story interruption completed and a list of tasks that can be called each day for different determined sets. When I have this done I will write out the code for the entirety of the game week and leave it to be filled in with the story.
 
 ### Week 3
 

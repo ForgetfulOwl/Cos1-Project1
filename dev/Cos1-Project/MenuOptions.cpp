@@ -32,12 +32,17 @@ unsigned int Menu::GetMenuChoice(unsigned int min, unsigned int max)
 		catch(...)
 			{
 			std::cout << " Incorrect Menu Choice, Try Picking One Of The Options In The Menu This Time " << std::endl;
+			continue;
 			}
 
 		if (stringVal >= min && stringVal <= max)
 		{
 
 			return stringVal;
+		}
+		else
+		{
+			std::cout << "Input is not within menu range. try again" << std::endl;
 		}
 
 		
