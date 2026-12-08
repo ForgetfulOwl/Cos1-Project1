@@ -57,10 +57,10 @@ int main()
 
     while (gameRunning)
     {
-        bool taskMenuRunning = true;
+        bool taskMenuRunningDay1 = true;
         unsigned int chapterMainTask = 0;
-
-        while (taskMenuRunning)
+        bool dayTasksFinished = false;
+        while (taskMenuRunningDay1)
         {
             Day::DisplayDay(1);
 
@@ -123,13 +123,19 @@ int main()
             }
             }
         
-        }
-
         if (chapterMainTask == 1)
         {
             std::cout << "Chapter task triggered. value is 1";
             //Run chapter interruption
         }
+        if (chapterMainTask == 3)
+        {
+            dayTasksFinished = true;
+            taskMenuRunningDay1 = false;
+            Story::FinishFirstDay();
+        }
+        }
+
 
 
 

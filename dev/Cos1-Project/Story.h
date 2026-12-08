@@ -21,6 +21,8 @@ public:
 
 	 static void MeetStephanie();
 
+	 static void FinishFirstDay();
+
 	 //default tasks to be used each day
 	 static bool TakeOutGarbage();
 

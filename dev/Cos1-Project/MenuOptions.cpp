@@ -72,7 +72,7 @@ void Menu::Pause()
 		if (dummy == "")
 		{
 			ScreenBuffer();
-			std::cout << "-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~";
+			std::cout << "-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~\n";
 			Pause = false;
 		}
 

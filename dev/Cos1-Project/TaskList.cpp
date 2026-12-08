@@ -2,7 +2,7 @@
 #include "MenuOptions.h"
 
 
-std::vector<std::string> Task::taskListDefaultName = { "default", "Take Out Garbage", "Fix Speaker Boxes", "Check With Customer"};
+std::vector<std::string> Task::taskListDefaultName = { "default", "Take Out Garbage", "Fix Speaker Boxes", "Check With the Customer"};
 
 std::vector<std::string> Task::taskListDefaultDescription = { "default", "Change out garabges located around parking area. When collected dispose of them in the dumpster loacted behind \t\tthe main office building.\n", "Perform maintenace on the spearker boxes in the aisle ways.\n", "Go to the customers car and see what they need"};
 
