@@ -108,7 +108,7 @@ int main()
             case 3:
             {
 
-                /*if (Task::taskComplete[3] == true)
+                if (Task::taskComplete[3] == true)
                 {
                     std::cout << "This Task Has Already Been Completed. Choose Another Task." << std::endl;
                 }
@@ -117,8 +117,9 @@ int main()
                     std::cout << "\n I Decided to " << Task::taskListDefaultName[taskChoice];
                     bool taskCompleted2 = Story::CheckWithCustomer();
                     if (taskCompleted2) { chapterMainTask++; }
+                    Menu::Pause();
                 }
-                break;*/
+                break;
             }
             }
         
