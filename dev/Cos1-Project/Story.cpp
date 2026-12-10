@@ -61,12 +61,12 @@ void Story::MeetStephanie()
 	//TODO Needs more story and something happening
 	std::vector<std::string> prompt = {"\n\tjust as i was finishing my lunch break. Stephanie called for me over the radio. I haven't met her yet I realized. I picked up and She called me to the projection room and said she had a job for me.", " At the time the movie playing had stopped for an intermission. Giving Stephanie time for a break. She stepped out of the booth and said hi you must be Patrick as she reached out for a handshake. I replied yes, what did you need help with? accepting her hand. She had a firm grip which suprised me.", "Stephanie said I need you to grab a film out of the storage.I said sure and started heading to the storage room.Before I got a few steps away stephanie stopped me and asked if I had read the rules.I turned and asked if she had meant the task list Roger gave me.Holding it up to show her, she said look at the back.", "I flipped it over and noticed the weird list on the back.Make sure you follow those rules and especially the one for when you get to the storage room.If you hadn’t read them yet take a minute to read them and pay special attention to them.The intermission is for another 30 minutes have the film back here before then.I nodded and sat at a bench near the booth. "};
 	
-	Menu::CleanText(prompt);
+	std::vector<std::string> adjustedStory = Menu::CleanText(prompt);
 	
-	/*for (const auto& cleanText : prompt)
+	for (const auto& cleanText : adjustedStory)
 	{
 		std::cout << cleanText << std::endl;
-	}*/
+	}
 	std::cout << "\n-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~\n" << "\n\n(Press Enter To Continue)";
 	Menu::Pause();
 	Menu::ScreenBuffer();
