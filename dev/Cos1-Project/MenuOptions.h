@@ -19,7 +19,7 @@ namespace Menu
 
 	bool TestOfFate();
 
-	//std::vector<std::string> CleanText(const std::vector<std::string>& story);
+	std::vector<std::string> CleanText(const std::vector<std::string>& story);
 
 }
 

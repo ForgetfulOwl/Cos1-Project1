@@ -125,7 +125,8 @@ int main()
         
         if (chapterMainTask == 1)
         {
-            std::cout << "Chapter task triggered. value is 1";
+            std::cout << "Chapter task triggered. value is 1\n";
+            Story::MeetStephanie();
             //Run chapter interruption
         }
         if (chapterMainTask == 3)

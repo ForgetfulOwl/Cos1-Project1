@@ -122,38 +122,38 @@ bool Menu::TestOfFate()
 	return resultingFate;
 }
 
-//std::vector<std::string> Menu::CleanText(const std::vector<std::string>& story)
-//{
-//	std::vector<std::string> adjustedStory;
-//	
-//	for (const auto& paragraph : story)
-//	{
-//		std::stringstream stream(paragraph);
-//
-//		std::string word;
-//		std::string wrappedParagraph;
-//		size_t linelength = 0;
-//		const int maxLineLength = 60;
-//
-//		while (stream >> word)
-//		{
-//		
-//			if (linelength + word.length() + 1 > maxLineLength)
-//			{
-//				wrappedParagraph += "\n\n  ||  ";
-//				linelength = 0;
-//			}
-//			wrappedParagraph += word;
-//			wrappedParagraph += " ";
-//			linelength += word.length() + 1;
-//		}
-//
-//		adjustedStory.push_back(wrappedParagraph);
-//	
-//	}
-//
-//	return adjustedStory;
-//}
+std::vector<std::string> Menu::CleanText(const std::vector<std::string>& story)
+{
+	std::vector<std::string> adjustedStory;
+	
+	for (const auto& paragraph : story)
+	{
+		std::stringstream stream(paragraph);
+
+		std::string word;
+		std::string wrappedParagraph;
+		size_t linelength = 0;
+		const int maxLineLength = 60;
+
+		while (stream >> word)
+		{
+		
+			if (linelength + word.length() + 1 > maxLineLength)
+			{
+				wrappedParagraph += "\n\n  ||  ";
+				linelength = 0;
+			}
+			wrappedParagraph += word;
+			wrappedParagraph += " ";
+			linelength += word.length() + 1;
+		}
+
+		adjustedStory.push_back(wrappedParagraph);
+	
+	}
+
+	return adjustedStory;
+}
 
 //void Menu::DaySelector()
 //{
