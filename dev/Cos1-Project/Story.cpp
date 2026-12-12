@@ -73,10 +73,10 @@ void Story::MeetStephanie()
 }
 
 
-bool Story::TakeOutGarbage()
+bool Story::TakeOutGarbage(int day)
 {
 	bool taskFinished = false;
-	std::cout << ") I started collecting the garbage bags from the concession stand, the nearby picnic tables, \t\tand the restrooms. Bringing each bag to the dumpster behind the main office building.\n\n ";
+	std::cout << "start collecting the garbage bags from the concession stand, the nearby picnic tables, and the restrooms. Bringing each bag to the dumpster behind the main office building.\n\n ";
 	bool direction = Menu::TestOfFate();
 	if (direction)
 	{
@@ -90,14 +90,15 @@ bool Story::TakeOutGarbage()
 		taskFinished = true;
 			
 	}
-	Task::taskComplete[1] = true;
+	if (day == 1) { Task::taskComplete[1] = true; }
+	if (day == 2) { Task::taskComplete[3] = true; }
 	std::cout << "\n-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~\n" << "\n\n(Press Enter To Continue)";
 	Menu::ScreenBuffer();
 	Menu::ScreenBuffer();
 	return taskFinished;
 }
 
-bool Story::FixSpeakerBox()
+bool Story::FixSpeakerBox(int day)
 {
 	bool taskFinished = false;
 	int randomCar = rand() % 5 + 1;
@@ -111,7 +112,7 @@ bool Story::FixSpeakerBox()
 		carType = "White sedan, looked like a full family that came to see the movie together. ";
 	}
 
-	std::cout << ") I made my way to the office and checked with Jerremy what aisle speaker boxes needed maintanance or repair. After he explained which ones, I went to the storage shed and grabbed a temporary speaker and a wireless receiver.\t\n\n Aisle 4, and Aisle 13 are the ones that normally have trouble Jerremy said, They sound distorted or stop working completely. They have had multiple electricians look into it multiple times and each each one couldint explian what was happening.\t\n\n Aisle 4 was easy enough the car next to it was this " << carType << "The speaker next to it was the one that needed the temporary speaker and would be fixed next week according to Jerremy.\t\n\n Heading towards aisle 13 and going behind the cars as the movie played the vehicle parked by the speaker was a black mustang I think its called. Anyway This speaker gave off a distorted sound.\n" << std::endl;
+	std::cout << "make my way to the office and checked with Jerremy what aisle speaker boxes needed maintanance or repair. After he explained which ones, I went to the storage shed and grabbed a temporary speaker and a wireless receiver.\t\n\n Aisle 4, and Aisle 13 are the ones that normally have trouble Jerremy said, They sound distorted or stop working completely. They have had multiple electricians look into it multiple times and each each one couldint explian what was happening.\t\n\n Aisle 4 was easy enough the car next to it was this " << carType << "The speaker next to it was the one that needed the temporary speaker and would be fixed next week according to Jerremy.\t\n\n Heading towards aisle 13 and going behind the cars as the movie played the vehicle parked by the speaker was a black mustang I think its called. Anyway This speaker gave off a distorted sound.\n" << std::endl;
 
 	bool direction = Menu::TestOfFate();
 	if (direction)
@@ -127,14 +128,15 @@ bool Story::FixSpeakerBox()
 
 		taskFinished = true;
 	}
-	Task::taskComplete[2] = true;
+	if (day == 1) { Task::taskComplete[2] = true; }
+	if (day == 2) { Task::taskComplete[2] = true; }
 	Menu::ScreenBuffer();
 	Menu::ScreenBuffer();
 	return taskFinished;
 
 }
 
-bool Story::CheckWithCustomer()
+bool Story::CheckWithCustomer(int day)
 {
 	bool taskFinished = false;
 	std::string randomAisle;
@@ -150,7 +152,7 @@ bool Story::CheckWithCustomer()
 		randomIssue = "car behind the customer is disturbing the peace and creating a loud disturbance";
 		randomAisle = "9";
 	}
-	std::cout << " Roger informed me over the radio a customer in aisle " << randomAisle << ". Is reporting a " << randomIssue << " Unsure what I was about to walk into. I made my way to that aisle. Weaving between the cars being cautious and courteous of other moviegoers. The customer put there hand out of there driver side window. I'm guessing they saw I was coming and they waved me over." << std::endl;
+	std::cout << " check in with Roger, who had informed me over the radio a customer in aisle " << randomAisle << ". Is reporting a " << randomIssue << " Unsure what I was about to walk into. I made my way to that aisle. Weaving between the cars being cautious and courteous of other moviegoers. The customer put there hand out of there driver side window. I'm guessing they saw I was coming and they waved me over." << std::endl;
 
 	bool direction = Menu::TestOfFate();
 	if (direction)
@@ -165,7 +167,8 @@ bool Story::CheckWithCustomer()
 		std::cout << "Approaching the customer I noticed the problem straight away. A truck was parked too close and directly infront of a smaller sedan. So the small car could not see past the truck. Disgruntled they had music playing at a volume loud enough to disturb the guests in the immediate area. Which led to the Truck needing to be relocated. No problem. After directing the guest in the truck to another parking slot. I headed back to the main office." << std::endl;
 		taskFinished = true;
 	}
-	Task::taskComplete[3] = true;
+	if (day == 1) { Task::taskComplete[3] = true; }
+	if (day == 2) { Task::taskComplete[1] = true; }
 	Menu::ScreenBuffer();
 	Menu::ScreenBuffer();
 	return taskFinished;
@@ -174,6 +177,7 @@ bool Story::CheckWithCustomer()
 void Story::FinishFirstDay()
 {
 	std::vector<std::string> finishFirstDay = { "\tJeremy appeared behind me and tapped on my shoulder as I was watching the movie. Hey Patrick good job today! Roger is in the office and wants to see you. were going to start Egress shortly and start sending these people home.", " He reached out and handed me a snickers. I thanked Jeremy and asked him if tonight went as well as it should have. Unsure of what I meant Jeremy looked at me with a slight confusion. The list, the rules list. What and why do we have to use and follow these? I dont even know if I broke any or.", " Jeremy stopped me and said - Patrick the rules are here for a reason.I dont doubt they sound confusing and as long as you responded to each correctly everything will be ok. (What does that mean Jeremy ? ) I asked him.What happens if a rule is broken ?", "He repsonded.we have small problems that come up and are dealt with.nothing we here at Kasper's Line Drive-in Cinema cant handle. Rest assured.", "That response left me feeling weird and not entierly convinced.He gave me a pat on the shoulder before walking off towards the projection booth.Well I guess thats that.I went over to the office to meet with Roger." };
+
 	for (const auto& cleanStorySeg : finishFirstDay)
 	{
 		std::cout << cleanStorySeg << "\n\n\t";
@@ -184,10 +188,13 @@ void Story::FinishFirstDay()
 		
 		
 	std::vector<std::string> firstDayFinisedTalkWithRoger = { "\tWalking through the office side door Roger was in the small office around the corner from the front counter where cinema customer service was located.Hey Patrick it looks like you had a good day out there.Your all in one piece. (Yea The snickers helped put me back together ha.) I responded Yeah it was not what I expected and the time went by kind of slow.Roger said That feeling is kind of natural here.", " The cinema kind of gives you a feeling you've stepped into another world sometimes.He started staring into the corner of the room before his attention snapped back to me.Either way good job today we'll see you same time tomrrow have a good rest you'll need it. (Yeah sleep should come easy enough now if im not tired enough from what today has been)", " I thanked Roger and left after receiving a firmhandshake and a starting bonus.That was a welcomed suprise and put me a tad bit more at ease.I got in my car took off my radio and tools and such put it in the back set for now.Ill get a bag or something for it later.Turned the car on and went home...  " };
+
 	for (const auto& cleanStorySeg : firstDayFinisedTalkWithRoger)
 	{
 		std::cout << cleanStorySeg << "\n\n\t";
 	}
+
 	Menu::Pause();
-	std::cout << "Progress so far if you see this end point for now";
+	//Construct a successful day then add a specific list for things
+	std::cout << "Progress so far if you see this end point for now should loop menu again after" << std::endl;
 }

@@ -11,15 +11,69 @@ std::vector<bool> Task::taskComplete = { false, false, false, false };
 void Task::DisplayTaskList(unsigned int day)
 {
 		std::cout << "Tasks To Do Before End of Night:\n\n";
+			int j = 1;
+		switch (day)
+		{
+		case 1:
+			//Sets the task list for a set day. ex(day 1 has 3 tasks)
+			for (int i = 1; i < 4; i++)
+			{
+				std::string status = "";
+				status = taskComplete[i] ? " [X]" : " [O]";
+				std::cout << j << ") " << taskListDefaultName[i] << status << "\t\n\t ~" << taskListDefaultDescription[i] << '\n' << std::endl;
+				j++;
+			}
+			break;
 
-	for (int i = 1; i < taskListDefaultName.size(); i++)
-	{
-		std::string status = "";
-		status = taskComplete[i] ? " [X]" : " [O]";
-		std::cout << i << ") " << taskListDefaultName[i] << status << "\t\n\t ~" << taskListDefaultDescription[i] << '\n' << std::endl;
+			//day 2 tasks
+		case 2:
+			for (int i = 3; i > 0; i--)
+			{
+				std::string status = "";
+				status = taskComplete[i] ? " [X]" : " [O]";
+				std::cout << j << ") " << taskListDefaultName[i] << status << "\t\n\t ~" << taskListDefaultDescription[i] << '\n' << std::endl;
+				j++;
+			}
+			break;
 
-	}
-	Menu::ScreenBuffer();
+			//day 3 tasks
+		case 3:
+			for (int i = 1; i < 4; i++)
+			{
+				std::string status = "";
+				status = taskComplete[i] ? " [X]" : " [O]";
+				std::cout << j << ") " << taskListDefaultName[i] << status << "\t\n\t ~" << taskListDefaultDescription[i] << '\n' << std::endl;
+				j++;
+				
+			}
+			break;
+
+			//day 4 tasks
+		case 4:
+			for (int i = 1; i < 4; i++)
+			{
+				std::string status = "";
+				status = taskComplete[i] ? " [X]" : " [O]";
+				std::cout << j << ") " << taskListDefaultName[i] << status << "\t\n\t ~" << taskListDefaultDescription[i] << '\n' << std::endl;
+				j++;
+				
+			}
+			break;
+
+			//day 5 tasks
+		case 5:
+			for (int i = 1; i < 4; i++)
+			{
+				std::string status = "";
+				status = taskComplete[i] ? " [X]" : " [O]";
+				std::cout << j << ") " << taskListDefaultName[i] << status << "\t\n\t ~" << taskListDefaultDescription[i] << '\n' << std::endl;
+				j++;
+				
+			}
+			break;
+
+		}
+Menu::ScreenBuffer();
 
 }
 

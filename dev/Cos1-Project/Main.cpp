@@ -57,17 +57,21 @@ int main()
 
     while (gameRunning)
     {
-        bool taskMenuRunningDay1 = true;
+        bool taskMenuRunningDay = true;
         unsigned int chapterMainTask = 0;
         bool dayTasksFinished = false;
-        while (taskMenuRunningDay1)
-        {
-            Day::DisplayDay(1);
+        unsigned int dayNumber = 1;
 
-            Task::DisplayTaskList(1);
+        while (taskMenuRunningDay)
+        {
+            Day::DisplayDay(dayNumber);
+
+            Task::DisplayTaskList(dayNumber);
 
             unsigned int taskChoice = Menu::GetMenuChoice(1, 3);
+            std::cout << "\n I Decided to ";
 
+            //Make it so each case is a function so each day is called elsewhere and frees up the main. 
             switch (taskChoice)
             {
             case 1:
@@ -78,11 +82,40 @@ int main()
                 }
                 else
                 {
+                    //std::cout << "\n I Decided to " << Task::taskListDefaultName[taskChoice];
+
+                    if (dayNumber == 1)
+                    {
+                        bool taskCompleted = Story::TakeOutGarbage(dayNumber);
+                        if (taskCompleted) { chapterMainTask++; }
+                        Menu::Pause();
+                    }
+                    if (dayNumber == 2)
+                    {
+                     
+                        bool taskCompleted = Story::CheckWithCustomer(dayNumber);
+                        if (taskCompleted) { chapterMainTask++; }
+                        Menu::Pause();
+                    }
+                    if (dayNumber == 3)
+                    {
+                        bool taskCompleted = Story::TakeOutGarbage(dayNumber);
+                        if (taskCompleted) { chapterMainTask++; }
+                        Menu::Pause();
+                    }
+                    if (dayNumber == 4)
+                    {
+                        bool taskCompleted = Story::TakeOutGarbage(dayNumber);
+                        if (taskCompleted) { chapterMainTask++; }
+                        Menu::Pause();
+                    }
+                    if (dayNumber == 5)
+                    {
+                        bool taskCompleted = Story::TakeOutGarbage(dayNumber);
+                        if (taskCompleted) { chapterMainTask++; }
+                        Menu::Pause();
+                    }
                 
-                    std::cout << "\n I Decided to " << Task::taskListDefaultName[taskChoice];
-                    bool taskCompleted = Story::TakeOutGarbage();
-                    if (taskCompleted) { chapterMainTask++; }
-                    Menu::Pause();
 
                 }
                 break;
@@ -97,10 +130,38 @@ int main()
                 }
                 else
                 {
-                    std::cout << "\n I Decided to " << Task::taskListDefaultName[taskChoice];
-                    bool taskCompleted1 = Story::FixSpeakerBox();
+
+                    if (dayNumber == 1)
+                    {
+                    bool taskCompleted1 = Story::FixSpeakerBox(dayNumber);
                     if (taskCompleted1) { chapterMainTask++; }
-                    Menu::Pause();
+                    Menu::Pause(); 
+                    }
+                    if (dayNumber == 2)
+                    {
+                    
+                        bool taskCompleted = Story::FixSpeakerBox(dayNumber);
+                        if (taskCompleted) { chapterMainTask++; }
+                        Menu::Pause();
+                    }
+                    if (dayNumber == 3)
+                    {
+                        bool taskCompleted = Story::TakeOutGarbage(dayNumber);
+                        if (taskCompleted) { chapterMainTask++; }
+                        Menu::Pause();
+                    }
+                    if (dayNumber == 4)
+                    {
+                        bool taskCompleted = Story::TakeOutGarbage(dayNumber);
+                        if (taskCompleted) { chapterMainTask++; }
+                        Menu::Pause();
+                    }
+                    if (dayNumber == 5)
+                    {
+                        bool taskCompleted = Story::TakeOutGarbage(dayNumber);
+                        if (taskCompleted) { chapterMainTask++; }
+                        Menu::Pause();
+                    }
                 }
                 break;
             }
@@ -114,16 +175,44 @@ int main()
                 }
                 else
                 {
-                    std::cout << "\n I Decided to " << Task::taskListDefaultName[taskChoice];
-                    bool taskCompleted2 = Story::CheckWithCustomer();
+                   
+                    if (dayNumber == 1)
+                    {
+                    bool taskCompleted2 = Story::CheckWithCustomer(dayNumber);
                     if (taskCompleted2) { chapterMainTask++; }
                     Menu::Pause();
+                    }
+                    if (dayNumber == 2)
+                    {
+                  
+                        bool taskCompleted2 = Story::TakeOutGarbage(dayNumber);
+                        if (taskCompleted2) { chapterMainTask++; }
+                        Menu::Pause();
+                    }
+                    if (dayNumber == 3)
+                    {
+                        bool taskCompleted2 = Story::CheckWithCustomer(dayNumber);
+                        if (taskCompleted2) { chapterMainTask++; }
+                        Menu::Pause();
+                    }
+                    if (dayNumber == 4)
+                    {
+                        bool taskCompleted2 = Story::CheckWithCustomer(dayNumber);
+                        if (taskCompleted2) { chapterMainTask++; }
+                        Menu::Pause();
+                    }
+                    if (dayNumber == 5)
+                    {
+                        bool taskCompleted2 = Story::CheckWithCustomer(dayNumber);
+                        if (taskCompleted2) { chapterMainTask++; }
+                        Menu::Pause();
+                    }
                 }
                 break;
             }
             }
         
-        if (chapterMainTask == 1)
+        if (chapterMainTask == 1 && dayNumber == 1)
         {
             std::cout << "Chapter task triggered. value is 1\n";
             Story::MeetStephanie();
@@ -131,9 +220,15 @@ int main()
         }
         if (chapterMainTask == 3)
         {
+            if (dayNumber == 1)
+            {
+            dayNumber += 1;
             dayTasksFinished = true;
-            taskMenuRunningDay1 = false;
+            Task::taskComplete[1] = false;
+            Task::taskComplete[2] = false;
+            Task::taskComplete[3] = false;
             Story::FinishFirstDay();
+            }
         }
         }
 

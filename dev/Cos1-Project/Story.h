@@ -24,10 +24,10 @@ public:
 	 static void FinishFirstDay();
 
 	 //default tasks to be used each day
-	 static bool TakeOutGarbage();
+	 static bool TakeOutGarbage(int day);
 
-	 static bool FixSpeakerBox();
+	 static bool FixSpeakerBox(int day);
 
-	 static bool CheckWithCustomer();
+	 static bool CheckWithCustomer(int day);
 };
 
