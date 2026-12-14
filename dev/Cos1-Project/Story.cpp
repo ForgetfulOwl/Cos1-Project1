@@ -9,7 +9,13 @@
 
 void Story::LoadPrologue()
 {
-	std::cout << "\n\tHi my names Patrick, I live in Wellsprings Pennsylvania. Its not a small town but also not a big one. We have alittle bit of everything here. a Coffee shop, a few dinners and resturants. We had a new resturant open up in town advertising sushi and terriyaki recently. Im getting carried away.  \n\n Let me tell you a story... \n\nAs spring was drawing to a close and summer right around the corner, I needed to find another job. I recently got let go from my previous position as a night guard. The pay was good and I enjoyed the work. Even though I stayed in an office and walked a planned route everyday. unfortunately it didnt last... \n\n    the company went under and that left me without a job. I saw an ad in the local newspaper for Kaspers Line Drivein Cinema. CINEMA ATTENDANT NEEDED. I had seen the ad many times before but thought nothing of it. I decided to call the number. Whats the worst thing that could happen? " << std::endl;
+	std::vector<std::string> prologue =
+	{ "Hi, my name is Patrick. I live in Wellsprings, Pennsylvania.", "It's not a small town, but it's not a big one either. We have a little bit of everything here. A coffee shop, a few diners and restaurants.", "We even had a new restaurant open recently advertising sushi and teriyaki. I'm getting carried away. Let me tell you a story.", "As spring was drawing to a close and summer was right around the corner, I needed to find another job.", "I had recently been let go from my position as a night guard. The pay was good and I enjoyed the work.", "Even though I spent most nights sitting in an office or walking the same route, it suited me just fine.", "Unfortunately, it didn't last.The company went under, and I found myself without a job.", "Then I saw an ad in the local newspaper for Kasper's Line Drive-In Cinema.", "CINEMA ATTENDANT NEEDED.", "I'd seen the ad plenty of times before but never thought much of it.This time was different.", "So I picked up the phone and called.What's the worst that could happen?" };
+	for (const auto& cleanStorySeg : prologue)
+	{
+		std::cout << cleanStorySeg << "\n\n\t";
+	}
+	/* "\n\tHi my names Patrick, I live in Wellsprings Pennsylvania. Its not a small town but also not a big one. We have alittle bit of everything here. a Coffee shop, a few dinners and resturants. We had a new resturant open up in town advertising sushi and terriyaki recently. Im getting carried away.  \n\n Let me tell you a story... \n\nAs spring was drawing to a close and summer right around the corner, I needed to find another job. I recently got let go from my previous position as a night guard. The pay was good and I enjoyed the work. Even though I stayed in an office and walked a planned route everyday. unfortunately it didnt last... \n\n    the company went under and that left me without a job. I saw an ad in the local newspaper for Kaspers Line Drivein Cinema. CINEMA ATTENDANT NEEDED. I had seen the ad many times before but thought nothing of it. I decided to call the number. Whats the worst thing that could happen? "*/
 
 	std::cout << "\n-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~\n" << "\n\n(Press Enter To Continue)";
 	Menu::Pause();
@@ -18,8 +24,12 @@ void Story::LoadPrologue()
 
 void Story::LoadIntro()
 {
-	std::cout << "\tThe phone call went suprisingly well. I talked to a man named Roger and after a short interview about previous expereience and some other typical interview questions he asked me to come to the cinema tonight. \n\n\tI pulled into the parking lot near the small office next to the theater. A man opened the door to the office and greeted me." << "\n\n\t Welcome to the theater Patrick, have you been to the theater before? I told him I've seen a few movies when I was a kid and the big screen had amazed me and left me with good memories with my parents and friends. \n\n\tDelighted with my response he smiled and said thats great to hear! You'll learn to love this place. Now, we have a uniform for you hope it fits well and here is the keys for the projector room and storage shed should you need to do any maintenance or grab anything for the projectionist or office. \n\n\tWe have a good list of movies showing tonight and we dont normally have any troublesome guests.You'll mostly be taking care of our guests and any small tasks that come up as the night goes. Youll find Jeremy in the office he'll give you your first task. Welcome to the theater Patrick. \n\n\tI felt excited, the theater is almost as I remembered it. the lot was large enough to hold nearly a hundred cars. The big screen looked weatherd and worn. but still stood as a sturdy monument. the area surrounding the theater is a forest to the north just past the big screen. An openning to the east of the forest showed farm land and open fields. the main office was off of a side road just short the local main street. Across the road was a river. called Willows River. although in town we just called it the willows. After collecting my uniform, a flashlight, and a radio. I walked to the office" << std::endl;
-
+	std::vector<std::string> intro = { "The phone call went suprisingly well. I talked to a man named Roger and after a short interview about previous expereience and some other typical interview questions he asked me to come to the cinema tonight.", "I pulled into the parking lot near the small office next to the theater. A man opened the door to the office and greeted me.", "Welcome to the theater Patrick, have you been to the theater before?", " I told him I've seen a few movies when I was a kid and the big screen had amazed me and left me with good memories with my parents and friends.", " Delighted with my response he smiled and said thats great to hear! You'll learn to love this place. Here is your uniform, hope it fits well and here is the keys for the projector room and storage shed should you need to do any maintenance or grab anything for the projectionist or office.", " We have a good list of movies showing tonight and we dont normally have any troublesome guests. That being said, You'll mostly be taking care of our guests and any small tasks that come up as the night goes on.", "Youll find Jeremy in the office he'll give you your first task. Welcome to the theater Patrick.", " I felt excited, the theater is almost as I remembered it. The lot was large enough to hold nearly a hundred cars. The big screen looked weatherd and worn, but still stood as a sturdy monument.", "The area surrounding the theater is a forest to the north just past the big screen. An openning to the east of the forest showed farm land and open fields.", "The main office was off of a side road just short the local main street. Across the entry road is a river called Willows River. People in town shortened it down and just call it the willows.", " After collecting my uniform, a flashlight, and a radio. I walked to the office" };
+	
+	for (const auto& cleanStorySeg : intro)
+	{
+		std::cout << cleanStorySeg << "\n\n\t";
+	}
 	std::cout << "\n-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~\n" << "\n\n(Press Enter To Continue)";
 	Menu::Pause();
 	Menu::ScreenBuffer();
@@ -49,13 +59,24 @@ void Story::TalkWithJeremy()
 void Story::MeetStephanie()
 {
 	//TODO Needs more story and something happening
-	std::cout << "Just then the projection booth lit up. Flooding the screen with white light. That is probably where Stephanie works, I should check if she needs anything and intoduce myself.";
+	std::vector<std::string> prompt = {"\n\tjust as i was finishing my lunch break. Stephanie called for me over the radio. I haven't met her yet I realized. I picked up and She called me to the projection room and said she had a job for me.", " At the time the movie playing had stopped for an intermission. Giving Stephanie time for a break. She stepped out of the booth and said hi you must be Patrick as she reached out for a handshake. I replied yes, what did you need help with? accepting her hand. She had a firm grip which suprised me.", "Stephanie said I need you to grab a film out of the storage.I said sure and started heading to the storage room.Before I got a few steps away stephanie stopped me and asked if I had read the rules.I turned and asked if she had meant the task list Roger gave me.Holding it up to show her, she said look at the back.", "I flipped it over and noticed the weird list on the back.Make sure you follow those rules and especially the one for when you get to the storage room.If you hadn’t read them yet take a minute to read them and pay special attention to them.The intermission is for another 30 minutes have the film back here before then.I nodded and sat at a bench near the booth. "};
+	
+	std::vector<std::string> adjustedStory = Menu::CleanText(prompt);
+	
+	for (const auto& cleanText : adjustedStory)
+	{
+		std::cout << cleanText << std::endl;
+	}
+	std::cout << "\n-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~\n" << "\n\n(Press Enter To Continue)";
+	Menu::Pause();
+	Menu::ScreenBuffer();
 }
 
-bool Story::TakeOutGarbage()
+
+bool Story::TakeOutGarbage(int day)
 {
 	bool taskFinished = false;
-	std::cout << ") I started collecting the garbage bags from the concession stand, the nearby picnic tables, \t\tand the restrooms. Bringing each bag to the dumpster behind the main office building.\n\n ";
+	std::cout << "start collecting the garbage bags from the concession stand, the nearby picnic tables, and the restrooms. Bringing each bag to the dumpster behind the main office building.\n\n ";
 	bool direction = Menu::TestOfFate();
 	if (direction)
 	{
@@ -65,17 +86,19 @@ bool Story::TakeOutGarbage()
 	}
 	else
 	{
-		std::cout << "As i picked up the last garbage bag hanging it over my shoulder. I wiped a bead of sweat dripping down my face. I didnt even realize I had broken a sweat, I tossed the bag in the open dumpster and swung the lid shut.\n\n" << std::endl;
+		std::cout << "As i picked up the last garbage bag hanging it over my shoulder. I wiped a bead of sweat dripping down my face. I didnt even realize I had broken a sweat, I tossed the bag in the open dumpster and swung the lid shut.\n" << std::endl;
 		taskFinished = true;
 			
 	}
-	Task::taskComplete[1] = true;
+	if (day == 1) { Task::taskComplete[1] = true; }
+	if (day == 2) { Task::taskComplete[3] = true; }
+	std::cout << "\n-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~\n" << "\n\n(Press Enter To Continue)";
 	Menu::ScreenBuffer();
 	Menu::ScreenBuffer();
 	return taskFinished;
 }
 
-bool Story::FixSpeakerBox()
+bool Story::FixSpeakerBox(int day)
 {
 	bool taskFinished = false;
 	int randomCar = rand() % 5 + 1;
@@ -89,7 +112,7 @@ bool Story::FixSpeakerBox()
 		carType = "White sedan, looked like a full family that came to see the movie together. ";
 	}
 
-	std::cout << ") I made my way to the office and checked with Jerremy what aisle speaker boxes needed maintanance or repair. After he explained which ones, I went to the storage shed and grabbed a temporary speaker and a wireless receiver.\t\n\n Aisle 4, and Aisle 13 are the ones that normally have trouble Jerremy said, They sound distorted or stop working completely. They have had multiple electricians look into it multiple times and each each one couldint explian what was happening.\t\n\n Aisle 4 was easy enough the car next to it was this " << carType << "The speaker next to it was the one that needed the temporary speaker and would be fixed next week according to Jerremy.\t\n\n Heading towards aisle 13 and going behind the cars as the movie played the vehicle parked by the speaker was a black mustang I think its called. Anyway This speaker gave off a distorted sound.\n" << std::endl;
+	std::cout << "make my way to the office and checked with Jerremy what aisle speaker boxes needed maintanance or repair. After he explained which ones, I went to the storage shed and grabbed a temporary speaker and a wireless receiver.\t\n\n Aisle 4, and Aisle 13 are the ones that normally have trouble Jerremy said, They sound distorted or stop working completely. They have had multiple electricians look into it multiple times and each each one couldint explian what was happening.\t\n\n Aisle 4 was easy enough the car next to it was this " << carType << "The speaker next to it was the one that needed the temporary speaker and would be fixed next week according to Jerremy.\t\n\n Heading towards aisle 13 and going behind the cars as the movie played the vehicle parked by the speaker was a black mustang I think its called. Anyway This speaker gave off a distorted sound.\n" << std::endl;
 
 	bool direction = Menu::TestOfFate();
 	if (direction)
@@ -105,13 +128,73 @@ bool Story::FixSpeakerBox()
 
 		taskFinished = true;
 	}
-	Task::taskComplete[2] = true;
+	if (day == 1) { Task::taskComplete[2] = true; }
+	if (day == 2) { Task::taskComplete[2] = true; }
 	Menu::ScreenBuffer();
 	Menu::ScreenBuffer();
 	return taskFinished;
 
 }
-//
-//bool Story::CheckWithCustomer()
-//{
-//}
+
+bool Story::CheckWithCustomer(int day)
+{
+	bool taskFinished = false;
+	std::string randomAisle;
+	std::string randomIssue;
+	int randomCustomer = rand() % 5 + 1;
+	if (randomCustomer < 3)
+	{
+		randomIssue = "car infront of the customer is blocking there view";
+		randomAisle = "5";
+	}
+	else
+	{
+		randomIssue = "car behind the customer is disturbing the peace and creating a loud disturbance";
+		randomAisle = "9";
+	}
+	std::cout << " check in with Roger, who had informed me over the radio a customer in aisle " << randomAisle << ". Is reporting a " << randomIssue << " Unsure what I was about to walk into. I made my way to that aisle. Weaving between the cars being cautious and courteous of other moviegoers. The customer put there hand out of there driver side window. I'm guessing they saw I was coming and they waved me over." << std::endl;
+
+	bool direction = Menu::TestOfFate();
+	if (direction)
+	{
+		//Unlucky
+		std::cout << "Approaching the customer I had an Imediate feeling of dread wash over me. Something was horribly wrong. I noticed it almost to late. The customers hand was wrong. It had more fingers than any human could possibly have on one hand. I counted 12 before the hand disappeared behind the window as the window rolled up. (Insert big scary thing to decide)" << std::endl;
+		taskFinished = true;
+	}
+	else
+	{
+		//Lucky
+		std::cout << "Approaching the customer I noticed the problem straight away. A truck was parked too close and directly infront of a smaller sedan. So the small car could not see past the truck. Disgruntled they had music playing at a volume loud enough to disturb the guests in the immediate area. Which led to the Truck needing to be relocated. No problem. After directing the guest in the truck to another parking slot. I headed back to the main office." << std::endl;
+		taskFinished = true;
+	}
+	if (day == 1) { Task::taskComplete[3] = true; }
+	if (day == 2) { Task::taskComplete[1] = true; }
+	Menu::ScreenBuffer();
+	Menu::ScreenBuffer();
+	return taskFinished;
+}
+
+void Story::FinishFirstDay()
+{
+	std::vector<std::string> finishFirstDay = { "\tJeremy appeared behind me and tapped on my shoulder as I was watching the movie. Hey Patrick good job today! Roger is in the office and wants to see you. were going to start Egress shortly and start sending these people home.", " He reached out and handed me a snickers. I thanked Jeremy and asked him if tonight went as well as it should have. Unsure of what I meant Jeremy looked at me with a slight confusion. The list, the rules list. What and why do we have to use and follow these? I dont even know if I broke any or.", " Jeremy stopped me and said - Patrick the rules are here for a reason.I dont doubt they sound confusing and as long as you responded to each correctly everything will be ok. (What does that mean Jeremy ? ) I asked him.What happens if a rule is broken ?", "He repsonded.we have small problems that come up and are dealt with.nothing we here at Kasper's Line Drive-in Cinema cant handle. Rest assured.", "That response left me feeling weird and not entierly convinced.He gave me a pat on the shoulder before walking off towards the projection booth.Well I guess thats that.I went over to the office to meet with Roger." };
+
+	for (const auto& cleanStorySeg : finishFirstDay)
+	{
+		std::cout << cleanStorySeg << "\n\n\t";
+	}
+
+
+	Menu::Pause();
+		
+		
+	std::vector<std::string> firstDayFinisedTalkWithRoger = { "\tWalking through the office side door Roger was in the small office around the corner from the front counter where cinema customer service was located.Hey Patrick it looks like you had a good day out there.Your all in one piece. (Yea The snickers helped put me back together ha.) I responded Yeah it was not what I expected and the time went by kind of slow.Roger said That feeling is kind of natural here.", " The cinema kind of gives you a feeling you've stepped into another world sometimes.He started staring into the corner of the room before his attention snapped back to me.Either way good job today we'll see you same time tomrrow have a good rest you'll need it. (Yeah sleep should come easy enough now if im not tired enough from what today has been)", " I thanked Roger and left after receiving a firmhandshake and a starting bonus.That was a welcomed suprise and put me a tad bit more at ease.I got in my car took off my radio and tools and such put it in the back set for now.Ill get a bag or something for it later.Turned the car on and went home...  " };
+
+	for (const auto& cleanStorySeg : firstDayFinisedTalkWithRoger)
+	{
+		std::cout << cleanStorySeg << "\n\n\t";
+	}
+
+	Menu::Pause();
+	//Construct a successful day then add a specific list for things
+	std::cout << "Progress so far if you see this end point for now should loop menu again after" << std::endl;
+}

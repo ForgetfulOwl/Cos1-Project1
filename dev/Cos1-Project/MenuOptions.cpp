@@ -4,6 +4,9 @@
 #include "MenuOptions.h"
 #include "Story.h"
 #include "DayCycle.h"
+#include <sstream>
+
+
 
 void Menu::DisplayMenu()
 {
@@ -26,7 +29,23 @@ unsigned int Menu::GetMenuChoice(unsigned int min, unsigned int max)
 		unsigned int stringVal = 0;
 
 		try {
-			stringVal = std::stoi(checker);
+			std::size_t inputProcessed = 0;
+			stringVal = std::stoi(checker, &inputProcessed);
+			if (inputProcessed != checker.length())
+			{
+				std::cout << "Menu choice must be a single number only." << std::endl;
+				continue;
+			}
+			if (stringVal >= min && stringVal <= max)
+			{
+
+				return stringVal;
+			}
+
+			else
+			{
+				std::cout << "Input is not within menu range. try again" << std::endl;
+			}
 			}
 
 		catch(...)
@@ -35,15 +54,6 @@ unsigned int Menu::GetMenuChoice(unsigned int min, unsigned int max)
 			continue;
 			}
 
-		if (stringVal >= min && stringVal <= max)
-		{
-
-			return stringVal;
-		}
-		else
-		{
-			std::cout << "Input is not within menu range. try again" << std::endl;
-		}
 
 		
 	}
@@ -69,7 +79,7 @@ void Menu::Pause()
 		if (dummy == "")
 		{
 			ScreenBuffer();
-			std::cout << "-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~";
+			std::cout << "-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~\n";
 			Pause = false;
 		}
 
@@ -117,6 +127,39 @@ bool Menu::TestOfFate()
 	}
 
 	return resultingFate;
+}
+
+std::vector<std::string> Menu::CleanText(const std::vector<std::string>& story)
+{
+	std::vector<std::string> adjustedStory;
+	
+	for (const auto& paragraph : story)
+	{
+		std::stringstream stream(paragraph);
+
+		std::string word;
+		std::string wrappedParagraph;
+		size_t linelength = 0;
+		const int maxLineLength = 60;
+
+		while (stream >> word)
+		{
+		
+			if (linelength + word.length() + 1 > maxLineLength)
+			{
+				wrappedParagraph += "\n\n  ||  ";
+				linelength = 0;
+			}
+			wrappedParagraph += word;
+			wrappedParagraph += " ";
+			linelength += word.length() + 1;
+		}
+
+		adjustedStory.push_back(wrappedParagraph);
+	
+	}
+
+	return adjustedStory;
 }
 
 //void Menu::DaySelector()
