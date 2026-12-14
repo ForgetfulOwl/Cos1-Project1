@@ -15,11 +15,13 @@ public:
 	
 	 static void DisplayRules();
 
-	 static void DisplayTaskList();
+	 //static void DisplayTaskList();
 
 	 static void TalkWithJeremy();
 
 	 static void MeetStephanie();
+
+	 static void DayInterruption(int day);
 
 	 static void FinishFirstDay();
 
@@ -29,5 +31,7 @@ public:
 	 static bool FixSpeakerBox(int day);
 
 	 static bool CheckWithCustomer(int day);
+
+	 static void StorageRoomEncounter();
 };
 

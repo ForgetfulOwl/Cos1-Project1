@@ -41,6 +41,16 @@ void Story::LoadIntro()
 
 void Story::DisplayRules()
 {
+	std::cout << "Rules For The Kasper's Line Drive-in Cinema" << "\n------------------------------\n" << std::endl;
+	std::vector<std::string> rulesList = { "~~~When in the film storage room for any reason. Do not pay attention to the noises.", "If you see anything out of the corner of your eye in the room with you ignore it. Do not interact with it. Do not acknowledge it. It wants you to see it. Avoid this at all costs.\n", "~~~When changing a speaker box if the speaker malfunctions. Fix the issue as fast as you can.", " If the customer you are helping starts to lower there window and starts talking to you. Be respectful but be vague. Only answer questions they have about the cinema if you know the answer. Once the speaker is fixed tell the customer.", "**the roots have taken hold, You do not belong here**", "Leave immediately after doing this or the customer may leave there vehicle.\n", "~~~If a garbage bag starts moving for any reason when taking out the garbage.Call Roger over the radio and tell him.", " He will come to you with instructions follow these exactly as instructed or the thing in the bag will get out.\n" };
+	Menu::CleanText(rulesList);
+	for (const auto& cleanStorySeg : rulesList)
+	{
+		std::cout << cleanStorySeg << "\n";
+	}
+	std::cout << "\n-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~\n" << "\n\n(Press Enter To Continue)";
+	Menu::Pause();
+	Menu::ScreenBuffer();
 	//TODO rules that can be pulled up a few times but atleast in the beginning
 }
 
@@ -69,7 +79,7 @@ void Story::MeetStephanie()
 {
 	std::cout << "Meeting Stephanie" << "\n-------------------------" << std::endl;
 	//TODO Needs more story and something happening
-	std::vector<std::string> prompt = {"Just as i finished my first break. Stephanie called for me over the radio. I haven't met her yet I realized. I picked up and She called me to the projection room and said she had a job for me.", " At the time the movie playing had stopped for an intermission. Giving Stephanie time for a break. She stepped out of the booth and said hi you must be Patrick as she reached out for a handshake. I replied yes, what did you need help with? accepting her hand. She had a firm grip which suprised me.", "Stephanie said I need you to grab a film out of the storage.I said sure and started heading to the storage room.Before I got a few steps away stephanie stopped me and asked if I had read the rules.I turned and asked if she had meant the task list Roger gave me.Holding it up to show her, she said look at the back.", "I flipped it over and noticed the weird list on the back.Make sure you follow those rules and especially the one for when you get to the storage room.If you hadn’t read them yet take a minute to read them and pay special attention to them.The intermission is for another 30 minutes have the film back here before then.I nodded and sat at a bench near the booth. "};
+	std::vector<std::string> prompt = {"Just as i finished my first break. Stephanie called for me over the radio. I haven't met her yet I realized. I picked up and She called me to the projection room and said she had a job for me.", "At the time the movie playing had stopped for an intermission. Giving Stephanie time for a break. She stepped out of the booth and said hi you must be Patrick as she reached out for a handshake. I replied yes, what did you need help with? accepting her handshake. She had a firm grip which suprised me.", "Stephanie said I need you to grab a film out of the storage. I said sure and started heading to the storage room. Before I got a few steps away stephanie stopped me and asked if I had read the rules. I turned and asked if she had meant the task list Roger gave me. Holding it up to show her, she said look at the back.", "I flipped it over and noticed the weird list on the back. Make sure you follow those rules and especially the one for when you get to the storage room. If you have not read them yet take a minute to read them and pay special attention to them. The intermission is for another 30 minutes have the film back here before then. I nodded and sat at a bench near the booth. "};
 	
 	Menu::CleanText(prompt);
 	for (const auto& cleanText : prompt)
@@ -81,10 +91,31 @@ void Story::MeetStephanie()
 	Menu::ScreenBuffer();
 }
 
+void Story::DayInterruption(int day)
+{
+	if (day == 1)
+	{
+		std::cout << "After Reading The Rules" << "\n------------------------" << std::endl;
+		std::vector<std::string> afterTheRules = { "After reading the rules I felt a bead of sweat trail down my face. I froze in that moment staring at the paper in front of me. I did not know what to think. Although Stephanie had told me to follow these and that felt important. I still felt uncertain.", " Stephanie had shut the door to the projection booth and I knew what film I needed to collect. I reached the film storage room and reached out to twist the handle. Locked, I collected the ring of keys out of my pocket grabbing the key with the plastic tag on the handle that read storage.", "The door opened after and I stood in the doorway. I looked around the room but stopped myself before my eyes left the corner I had first looked at. I looked down and realized if the rules were true and that there was something in here it wants to get my attention and that meant it would try to somehow.", "The rule mentioned sound and movement and I didnt see anything or hear anything yet. I walked in and took in the surroundings. Cupboards and filing cabinets on the right wall and some boxes packed 3 high lined agaisnt the wall. The other side of the room had a shelf with films and some more boxes.", "The film Stephanie asked for would be around the corner and labeled in the 90s section. I noticed they labeled the movies by year. Maybe they had these organized this way for some event screenings or something they had hosted in the past.", "I walked around the corner and went to where the film would be. I needed to pull a box out of the corner cupboard and there it was. Just then I thought I heard something. (here is where something happens)"};
+		Menu::CleanText(afterTheRules);
+		for (const auto& cleanStorySeg : afterTheRules)
+		{
+			std::cout << cleanStorySeg << "\n\n";
+		}
+		std::cout << "\n-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~\n" << "\n\n(Press Enter To Continue)";
+		Menu::Pause();
+		Menu::ScreenBuffer();
+
+		Story::StorageRoomEncounter();
+	}
+
+
+}
+
 
 bool Story::TakeOutGarbage(int day)
 {
-	std::cout << "Taking Out the Garbage" << "\n-------------------------" << std::endl;
+	std::cout << "Take Out the Garbage" << "\n-------------------------" << std::endl;
 	bool taskFinished = false;
 	std::cout << "start collecting the garbage bags from the concession stand, the nearby picnic tables, and the restrooms. Bringing each bag to the dumpster behind the main office building.\n\n ";
 	bool direction = Menu::TestOfFate();
@@ -110,7 +141,7 @@ bool Story::TakeOutGarbage(int day)
 
 bool Story::FixSpeakerBox(int day)
 {
-	std::cout << "Fixing Speaker Boxes" << "\n-------------------------" << std::endl;
+	std::cout << "Fix Speaker Boxes" << "\n-------------------------" << std::endl;
 	bool taskFinished = false;
 	int randomCar = rand() % 5 + 1;
 	std::string carType;
@@ -184,6 +215,30 @@ bool Story::CheckWithCustomer(int day)
 	Menu::ScreenBuffer();
 	Menu::ScreenBuffer();
 	return taskFinished;
+}
+
+void Story::StorageRoomEncounter()
+{
+	bool Encounter = true;
+
+	while (Encounter)
+	{
+
+	std::vector<std::string> dayOneInter = { "1)  Without looking anywhere or moving. Wait and see if something else happens. \n\n", "2)  Call out is someone here. \n\n", "3) Run for the door while keeping eyes my eyes down.\n\n" };
+
+	Menu::CleanText(dayOneInter);
+
+		for (const auto& cleanStorySeg : dayOneInter)
+		{
+			std::cout << cleanStorySeg << "\n\n";
+		}
+
+	}
+
+
+	//std::cout << "\n-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~\n" << "\n\n(Press Enter To Continue)";
+	Menu::Pause();
+	Menu::ScreenBuffer();
 }
 
 void Story::FinishFirstDay()

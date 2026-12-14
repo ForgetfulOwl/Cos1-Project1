@@ -124,8 +124,12 @@ int main()
         
         if (chapterMainTask == 1 && dayNumber == 1 && !mainTaskTriggered)
         {
-            std::cout << "Chapter task triggered. value is 1\n";
+            //std::cout << "Chapter task triggered. value is 1\n";
             Story::MeetStephanie();
+            Story::DisplayRules();
+            Story::DayInterruption(dayNumber);
+            Story::StorageRoomEncounter();
+
             //Run chapter interruption
         }
         
