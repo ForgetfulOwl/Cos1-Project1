@@ -34,8 +34,28 @@ Next Steps:
 -The first day will be done when I have the story interruption completed and a list of tasks that can be called each day for different determined sets. When I have this done I will write out the code for the entirety of the game week and leave it to be filled in with the story.
 
 ### Week 3
+Hello everyone, This week has been a bit tough still finding time each day to work and what parts I need to work on.
 
-Stay tuned, this stand up is coming soon...
+Overview:
+
+-Worked on the story segments and writing the story for the first day. along with narrowing down the story for the remaining days. +after reading the feedback I see a huge efficiency opportunity with the file reading and ill keep this in mind as i move forward.
+
+-Applied the day structure to making multiple days to fill in over time. +With this improvement I modified the existing code flow to allow the method calls and function calls to go off a day value giving each day what it needs to run multiple days when it gets to that point.
+
+Improvements:
+
+-Followed up with the refactoring when optimizing code pathing. Working on the story segments and how they will read.
+
+-Added some behind the scenes code flags to help track the progress when the program runs to follow along so to speak.
+
+Challenges:
+
+At this point I need to decide How the file i/o will work in my project and how to continue from there. +With feedback considered. Originally I decided to use bool flags and use those as a way to record progress in the story. When writing this and thinking on it more. I see the value in creating a dedicated state object that can save as it goes. Giving a good load and save format. Using text as the output This can be used to give my menu option "view choices" (which is accessed when a file is saved.) a straightforward output without to much complexity.
+
+Next Steps:
+
+Addressing that issue along with creating an additional reusable menu to give more dialogue choices. Are what I will be working on in this last week. Breaking these final tasks down will be the challenge on top of the other challenges. Time for more coffee...
+
 
 ### Week 4
 
