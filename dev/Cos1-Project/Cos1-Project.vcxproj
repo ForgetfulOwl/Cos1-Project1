@@ -21,7 +21,7 @@
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
-    <ProjectGuid>{98f96551-5f65-45cb-bc54-fa901aad3e06}</ProjectGuid>
+    <ProjectGuid>{838716C4-F96A-66D7-36A3-7E7230461E48}</ProjectGuid>
     <RootNamespace>Cos1Project</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
     <ProjectName>Kaspers Line</ProjectName>
