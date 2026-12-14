@@ -29,7 +29,23 @@ unsigned int Menu::GetMenuChoice(unsigned int min, unsigned int max)
 		unsigned int stringVal = 0;
 
 		try {
-			stringVal = std::stoi(checker);
+			std::size_t inputProcessed = 0;
+			stringVal = std::stoi(checker, &inputProcessed);
+			if (inputProcessed != checker.length())
+			{
+				std::cout << "Menu choice must be a single number only." << std::endl;
+				continue;
+			}
+			if (stringVal >= min && stringVal <= max)
+			{
+
+				return stringVal;
+			}
+
+			else
+			{
+				std::cout << "Input is not within menu range. try again" << std::endl;
+			}
 			}
 
 		catch(...)
@@ -38,15 +54,6 @@ unsigned int Menu::GetMenuChoice(unsigned int min, unsigned int max)
 			continue;
 			}
 
-		if (stringVal >= min && stringVal <= max)
-		{
-
-			return stringVal;
-		}
-		else
-		{
-			std::cout << "Input is not within menu range. try again" << std::endl;
-		}
 
 		
 	}
