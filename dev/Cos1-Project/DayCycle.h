@@ -22,5 +22,7 @@ public:
 
 	//void FirstDay();
 
+ static bool DetermineTasksForDay(int day, int taskNum);
+
 };
 

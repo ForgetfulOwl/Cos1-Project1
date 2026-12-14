@@ -22,6 +22,7 @@ void Task::DisplayTaskList(unsigned int day)
 				status = taskComplete[i] ? " [X]" : " [O]";
 				std::cout << j << ") " << taskListDefaultName[i] << status << "\t\n\t ~" << taskListDefaultDescription[i] << '\n' << std::endl;
 				j++;
+				
 			}
 			break;
 

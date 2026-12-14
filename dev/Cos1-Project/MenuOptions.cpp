@@ -10,10 +10,9 @@
 
 void Menu::DisplayMenu()
 {
-	std::cout << "Your Just In Time. What'll It Be Today?\n" << std::endl;
+	std::cout << "Your Just In Time. What'll It Be Today?\n" << "-----------------------------------" << std::endl;
 
-	std::cout << "1) Start Your Shift\n\n" << "2) See Choices Made\n\n" << "3) Load Previous Shift\n\n" << "4) I'm Not Staying Tonight! (Exit)" << std::endl;
-
+	std::cout << "1) Start Your Shift\n\n" << "2) See Choices Made\n\n" << "3) Load Previous Shift\n\n" << "4) I'm Not Staying Tonight! (Exit)\n" << std::endl;
 
 }
 
@@ -111,19 +110,19 @@ bool Menu::TestOfFate()
 {
 	unsigned int testOfFate = rand() % 10 + 1;
 	bool resultingFate = false;
-	std::cout << "(Testing Method: the random draw is: " << testOfFate << ")\n" << std::endl;
+	//std::cout << "(Testing Method: the random draw is: " << testOfFate << ")\n" << std::endl;
 
 	if (testOfFate < 4 || testOfFate > 7)
 	{
 		//Unlucky
-		std::cout << " Result: Your Luck Has Ended!\n " << std::endl;
+		//std::cout << " Result: Your Luck Has Ended!\n " << std::endl;
 		resultingFate = true;
 	}
 
 	else
 	{
 		//Lucky
-		std::cout << "Result: Your Luck Is Pushing. How Long Till Its Gone?\n " << std::endl;
+		//std::cout << "Result: Your Luck Is Pushing. How Long Till Its Gone?\n " << std::endl;
 	}
 
 	return resultingFate;
@@ -140,14 +139,14 @@ std::vector<std::string> Menu::CleanText(const std::vector<std::string>& story)
 		std::string word;
 		std::string wrappedParagraph;
 		size_t linelength = 0;
-		const int maxLineLength = 60;
+		const int maxLineLength = 80;
 
 		while (stream >> word)
 		{
 		
 			if (linelength + word.length() + 1 > maxLineLength)
 			{
-				wrappedParagraph += "\n\n  ||  ";
+				wrappedParagraph += "\n\n";
 				linelength = 0;
 			}
 			wrappedParagraph += word;
