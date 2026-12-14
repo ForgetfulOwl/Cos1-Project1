@@ -28,7 +28,7 @@ Challenges:
 -I plan to work on the Interruption event itself to be a bigger part of the day and include multiple dialogue choices and prompts that will eventually determine the path the user will take after getting through it. 
 
 Accomplishments:  
--Getting the task menu figured out and the process of how the user experiences the tasks and it keeps active state of what is finished and progress is a huge win. This will be reused each day and is a core part of the game ![:partying_face:](https://discord.com/assets/051752c90c96621c.svg) -Getting a rough draft of the story the first day is a huge help as well. This provides me a path to have the story follow which will help me be more decisive of the story ha.
+-Getting the task menu figured out and the process of how the user experiences the tasks and it keeps active state of what is finished and progress is a huge win. This will be reused each day and is a core part of the game -Getting a rough draft of the story the first day is a huge help as well. This provides me a path to have the story follow which will help me be more decisive of the story ha.
 
 Next Steps:  
 -The first day will be done when I have the story interruption completed and a list of tasks that can be called each day for different determined sets. When I have this done I will write out the code for the entirety of the game week and leave it to be filled in with the story.
