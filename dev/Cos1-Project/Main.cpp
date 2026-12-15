@@ -147,7 +147,8 @@ int main()
             }
         }
         }
-
+        //TODO implement file i/o
+        //TODO clean up all comments that arent needed
 
 
 
