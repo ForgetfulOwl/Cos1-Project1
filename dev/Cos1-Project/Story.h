@@ -32,6 +32,6 @@ public:
 
 	 static bool CheckWithCustomer(int day);
 
-	 static void StorageRoomEncounter();
+	 static bool StorageRoomEncounter();
 };
 

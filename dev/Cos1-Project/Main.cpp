@@ -55,12 +55,14 @@ int main()
 
     }
 
+    bool taskMenuRunningDay = true;
+    unsigned int chapterMainTask = 0;
+    bool dayTasksFinished = false;
+    unsigned int dayNumber = 1;
+    bool mainTaskTriggered = false;
+
     while (gameRunning)
     {
-        bool taskMenuRunningDay = true;
-        unsigned int chapterMainTask = 0;
-        bool dayTasksFinished = false;
-        unsigned int dayNumber = 1;
 
         while (taskMenuRunningDay)
         {
@@ -70,7 +72,6 @@ int main()
 
             std::cout << "Task Chosen: ";
             unsigned int taskChoice = Menu::GetMenuChoice(1, 3);
-            bool mainTaskTriggered = false;
             std::cout << "\n I Decided to ";
             //std::vector<std::string> choicesMade;
             //Make it so each case is a function so each day is called elsewhere and frees up the main. 
@@ -128,8 +129,7 @@ int main()
             Story::MeetStephanie();
             Story::DisplayRules();
             Story::DayInterruption(dayNumber);
-            Story::StorageRoomEncounter();
-
+            mainTaskTriggered = true;
             //Run chapter interruption
         }
         
@@ -137,12 +137,13 @@ int main()
         {
             if (dayNumber == 1)
             {
-            dayNumber += 1;
-            dayTasksFinished = true;
-            Task::taskComplete[1] = false;
-            Task::taskComplete[2] = false;
-            Task::taskComplete[3] = false;
             Story::FinishFirstDay();
+            dayTasksFinished = true;
+            taskMenuRunningDay = false;
+            //dayNumber += 1;
+            //Task::taskComplete[1] = false;
+            //Task::taskComplete[2] = false;
+            //Task::taskComplete[3] = false;
             }
         }
         }

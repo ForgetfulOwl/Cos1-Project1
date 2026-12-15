@@ -75,30 +75,30 @@ bool Day::DetermineTasksForDay(int day, int taskNum)
 
     if (day == 1 && taskNum == 2)
     {
-        bool taskCompleted1 = Story::FixSpeakerBox(day);
+        taskCompleted = Story::FixSpeakerBox(day);
    
         Menu::Pause();
     }
     if (day == 2 && taskNum == 2)
     {
 
-        bool taskCompleted = Story::FixSpeakerBox(day);
+        taskCompleted = Story::FixSpeakerBox(day);
    
         Menu::Pause();
     }
     if (day == 3 && taskNum == 2)
     {
-        bool taskCompleted = Story::TakeOutGarbage(day);
+        taskCompleted = Story::TakeOutGarbage(day);
         Menu::Pause();
     }
     if (day == 4 && taskNum == 2)
     {
-        bool taskCompleted = Story::TakeOutGarbage(day);
+        taskCompleted = Story::TakeOutGarbage(day);
         Menu::Pause();
     }
     if (day == 5 && taskNum == 2)
     {
-        bool taskCompleted = Story::TakeOutGarbage(day);
+        taskCompleted = Story::TakeOutGarbage(day);
         Menu::Pause();
     }
 
@@ -106,29 +106,29 @@ bool Day::DetermineTasksForDay(int day, int taskNum)
 
     if (day == 1 && taskNum == 3)
     {
-        bool taskCompleted2 = Story::CheckWithCustomer(day);
+        taskCompleted = Story::CheckWithCustomer(day);
        
         Menu::Pause();
     }
     if (day == 2 && taskNum == 3)
     {
 
-        bool taskCompleted2 = Story::TakeOutGarbage(day);
+        taskCompleted = Story::TakeOutGarbage(day);
         Menu::Pause();
     }
     if (day == 3 && taskNum == 3)
     {
-        bool taskCompleted2 = Story::CheckWithCustomer(day);
+        taskCompleted = Story::CheckWithCustomer(day);
         Menu::Pause();
     }
     if (day == 4 && taskNum == 3)
     {
-        bool taskCompleted2 = Story::CheckWithCustomer(day);
+        taskCompleted = Story::CheckWithCustomer(day);
         Menu::Pause();
     }
     if (day == 5 && taskNum == 3)
     {
-        bool taskCompleted2 = Story::CheckWithCustomer(day);
+        taskCompleted = Story::CheckWithCustomer(day);
         Menu::Pause();
     }
 
