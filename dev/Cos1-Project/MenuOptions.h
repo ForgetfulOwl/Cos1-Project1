@@ -19,9 +19,9 @@ namespace Menu
 
 	std::vector<std::string> CleanText(const std::vector<std::string>& story);
 
-	bool LoadFromFile(const std::string& fileName);
+	void LoadFromFile();
 
-	void SaveToFile();
+	void SaveToFile(std::vector<std::string>& playerStory);
 
 	void FileMenu();
 

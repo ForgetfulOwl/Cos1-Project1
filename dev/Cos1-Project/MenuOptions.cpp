@@ -158,29 +158,45 @@ std::vector<std::string> Menu::CleanText(const std::vector<std::string>& story)
 	return adjustedStory;
 }
 
-bool Menu::LoadFromFile(const std::string& inFile)
+void Menu::LoadFromFile()
 {
-	std::ifstream inputFile(inFile);
+	std::cout << "Choose A File To Load: " << std::endl;
+	std::string fileToLoad;
+	std::string filePath = "SaveFiles/" + fileToLoad + ".txt";
+	std::ifstream inputFile(fileToLoad);
+
 	if (!inputFile.is_open())
 	{
 		std::cout << "File was not opened correctly" << std::endl;
-		return false;
+		
 	}
-	return false;
+
+	if (fileToLoad != "")
+	{
+		fileToLoad = fileToLoad + ".txt";
+		if (fs::exists(fileToLoad) && fs::is_regular_file(fileToLoad))
+		{
+			std::ifstream fileName(fileToLoad);
+
+		}
+
+	}
+	
 }
 
-void Menu::SaveToFile()
+void Menu::SaveToFile(std::vector<std::string>& playerStory)
 {
 	std::cout << "Input Save File Name: " << std::endl;
 	std::string input;
 	std::cin >> input;
-	std::ofstream file(input + ".txt");
+	std::ofstream file("SaveFiles/" + input + ".txt");
 
 	if (file.is_open())
 	{
-		file << "WrittingToFile";
-
-		std::cout << "Writting to file successful" << std::endl;
+		for (const auto& playerStory : playerStory )
+		{
+			file << playerStory << '\n';
+		}
 	}
 	else
 	{
@@ -193,13 +209,23 @@ void Menu::SaveToFile()
 
 std::string Menu::ListSaveFiles()
 {
-	std::string path = "./";
+	std::string path = "./SaveFiles";
 	std::string fileName;
-	fs::path directoryPath = path;
+	fs::path filePath = path;
 	bool foundSaveFile = false;
-	for (const auto& existingSave : fs::directory_iterator(directoryPath))
+	for (const auto& existingSave : fs::directory_iterator(filePath))
 	{
+		if (existingSave.path().extension() == ".txt")
+		{
+			foundSaveFile = true;
+			std::cout << "Current Save Files:\n" << existingSave.path().filename().string();
+		}
+		
+	}
 
+	if (foundSaveFile == false)
+	{
+		std::cout << "No Save Files Found" << std::endl;
 	}
 	return fileName;
 }
@@ -210,23 +236,27 @@ void Menu::FileMenu()
 
 	while (fileMenuRunning)
 	{
+		std::vector<std::string> playerStory = { "Default response" };
+		std::cout << "File Menu Options:\n" << "----------------------\n" << std::endl;
 		std::cout << "1) Create Save File\n\n" << "2) Load Save File\n\n" << std::endl;
 		int userChoice = Menu::GetMenuChoice(1, 2);
+
 
 		switch (userChoice)
 		{
 
 		case 1:
 		{
-			Menu::SaveToFile();
+		
+			Menu::SaveToFile(playerStory);
 
 			break;
 		}
 
 		case 2:
 		{
-			std::string fileName = Menu::ListSaveFiles();
-			Menu::LoadFromFile(fileName);
+			Menu::ListSaveFiles();
+			Menu::LoadFromFile();
 			break;
 		}
 
