@@ -14,15 +14,7 @@ public:
 
 	static void DisplayDay(unsigned int day);
 
-	//std::string GetTime();
-
-	//void SetTime(std::string time);
-
-	//void SetDay(std::string day);
-
-	//void FirstDay();
-
- static bool DetermineTasksForDay(int day, int taskNum);
+	static bool DetermineTasksForDay(int day, int taskNum);
 
 };
 

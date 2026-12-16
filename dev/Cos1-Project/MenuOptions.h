@@ -15,11 +15,16 @@ namespace Menu
 
 	bool StartGame();
 
-	void StartTask(unsigned int userchoice);
-
 	bool TestOfFate();
 
 	std::vector<std::string> CleanText(const std::vector<std::string>& story);
 
+	bool LoadFromFile(const std::string& fileName);
+
+	void SaveToFile();
+
+	void FileMenu();
+
+	std::string ListSaveFiles();
 }
 

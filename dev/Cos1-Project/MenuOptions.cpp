@@ -5,14 +5,16 @@
 #include "Story.h"
 #include "DayCycle.h"
 #include <sstream>
+#include <fstream>
+#include <filesystem>
 
-
+namespace fs = std::filesystem;
 
 void Menu::DisplayMenu()
 {
 	std::cout << "Your Just In Time. What'll It Be Today?\n" << "-----------------------------------" << std::endl;
 
-	std::cout << "1) Start Your Shift\n\n" << "2) See Choices Made\n\n" << "3) Load Previous Shift\n\n" << "4) I'm Not Staying Tonight! (Exit)\n" << std::endl;
+	std::cout << "1) Start Your Shift\n\n" << "2) See Choices Made or save file\n\n" << "3) Load Previous Shift\n\n" << "4) I'm Not Staying Tonight! (Exit)\n" << std::endl;
 
 }
 
@@ -101,11 +103,6 @@ bool Menu::StartGame()
 	return true;
 }
 
-void Menu::StartTask(unsigned int userchoice)
-{
-
-}
-
 bool Menu::TestOfFate()
 {
 	unsigned int testOfFate = rand() % 10 + 1;
@@ -161,18 +158,79 @@ std::vector<std::string> Menu::CleanText(const std::vector<std::string>& story)
 	return adjustedStory;
 }
 
-//void Menu::DaySelector()
-//{
-//	Day currentDay;
-//
-//	if (StartGame())
-//	{
-//		currentDay.GetDay(1);
-//	}
-//	else
-//	{
-//		//Read i/o file for correct day to load
-//	}
-//}
+bool Menu::LoadFromFile(const std::string& inFile)
+{
+	std::ifstream inputFile(inFile);
+	if (!inputFile.is_open())
+	{
+		std::cout << "File was not opened correctly" << std::endl;
+		return false;
+	}
+	return false;
+}
 
+void Menu::SaveToFile()
+{
+	std::cout << "Input Save File Name: " << std::endl;
+	std::string input;
+	std::cin >> input;
+	std::ofstream file(input + ".txt");
+
+	if (file.is_open())
+	{
+		file << "WrittingToFile";
+
+		std::cout << "Writting to file successful" << std::endl;
+	}
+	else
+	{
+		std::cout << "Failed to open file" << std::endl;
+	}
+
+	file.close();
+
+}
+
+std::string Menu::ListSaveFiles()
+{
+	std::string path = "./";
+	std::string fileName;
+	fs::path directoryPath = path;
+	bool foundSaveFile = false;
+	for (const auto& existingSave : fs::directory_iterator(directoryPath))
+	{
+
+	}
+	return fileName;
+}
+
+void Menu::FileMenu()
+{
+	bool fileMenuRunning = true;
+
+	while (fileMenuRunning)
+	{
+		std::cout << "1) Create Save File\n\n" << "2) Load Save File\n\n" << std::endl;
+		int userChoice = Menu::GetMenuChoice(1, 2);
+
+		switch (userChoice)
+		{
+
+		case 1:
+		{
+			Menu::SaveToFile();
+
+			break;
+		}
+
+		case 2:
+		{
+			std::string fileName = Menu::ListSaveFiles();
+			Menu::LoadFromFile(fileName);
+			break;
+		}
+
+		}
+	}
+}
 

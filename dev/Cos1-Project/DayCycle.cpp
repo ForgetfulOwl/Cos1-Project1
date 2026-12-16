@@ -15,26 +15,6 @@ std::vector<std::string> Day::dayOfWeek = { "Default Day", "Thursday", "Friday",
 std::vector<std::string> Day::timeOfDay = { "Default Time","5 pm, Clear Night Sky Tonight", "5 pm, Cloudy Night With No Rain Today", "5 pm, Bright Moon Tonight", "5 pm, Few Clouds Going To Rain Tonight" };
 
 
-//std::string Day::GetTime()
-//{
-//    return timeOfDay;
-//}
-//
-//void Day::SetTime(std::string time)
-//{
-//    timeOfDay = time;
-//}
-//
-//void Day::SetDay(std::string day)
-//{
-//    dayOfWeek = day;
-//}
-//
-//void Day::FirstDay()
-//{
-//
-//}
-
 bool Day::DetermineTasksForDay(int day, int taskNum)
 {
     bool taskCompleted = false;

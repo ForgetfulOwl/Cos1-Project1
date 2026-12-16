@@ -41,6 +41,10 @@ int main()
             break;
 
         case 2:  std::cout << "Choice 2 Was Selected\n";
+            std::cout << std::string(5, '\n');
+            Menu::FileMenu();
+
+            menuRunning = false;
             break;
 
         case 3: std::cout << "Choice 3 Was Selected\n";

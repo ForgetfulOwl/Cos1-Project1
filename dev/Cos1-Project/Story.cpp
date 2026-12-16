@@ -17,7 +17,6 @@ void Story::LoadPrologue()
 	{
 		std::cout << cleanStorySeg << "\n\n";
 	}
-	/* "\n\tHi my names Patrick, I live in Wellsprings Pennsylvania. Its not a small town but also not a big one. We have alittle bit of everything here. a Coffee shop, a few dinners and resturants. We had a new resturant open up in town advertising sushi and terriyaki recently. Im getting carried away.  \n\n Let me tell you a story... \n\nAs spring was drawing to a close and summer right around the corner, I needed to find another job. I recently got let go from my previous position as a night guard. The pay was good and I enjoyed the work. Even though I stayed in an office and walked a planned route everyday. unfortunately it didnt last... \n\n    the company went under and that left me without a job. I saw an ad in the local newspaper for Kaspers Line Drivein Cinema. CINEMA ATTENDANT NEEDED. I had seen the ad many times before but thought nothing of it. I decided to call the number. Whats the worst thing that could happen? "*/
 
 	std::cout << "\n-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~\n" << "\n\n(Press Enter To Continue)";
 	Menu::Pause();
@@ -51,13 +50,8 @@ void Story::DisplayRules()
 	std::cout << "\n-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~\n" << "\n\n(Press Enter To Continue)";
 	Menu::Pause();
 	Menu::ScreenBuffer();
-	//TODO rules that can be pulled up a few times but atleast in the beginning
+	
 }
-
-//void Story::DisplayTaskList()
-//{
-//
-//}
 
 void Story::TalkWithJeremy()
 {
