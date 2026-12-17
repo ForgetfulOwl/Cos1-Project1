@@ -189,6 +189,7 @@ void Menu::SaveToFile(std::vector<std::string>& playerStory)
 	std::cout << "Input Save File Name: " << std::endl;
 	std::string input;
 	std::cin >> input;
+	std::cout << '\n';
 	std::ofstream file("SaveFiles/" + input + ".txt");
 
 	if (file.is_open())
@@ -197,12 +198,13 @@ void Menu::SaveToFile(std::vector<std::string>& playerStory)
 		{
 			file << playerStory << '\n';
 		}
+		std::cout << "#SaveFile succsesfuly created, progress has been saved.#" << std::endl;
 	}
 	else
 	{
 		std::cout << "Failed to open file" << std::endl;
 	}
-
+	std::cout << '\n';
 	file.close();
 
 }
@@ -238,7 +240,7 @@ void Menu::FileMenu()
 	{
 		std::vector<std::string> playerStory = { "Default response" };
 		std::cout << "File Menu Options:\n" << "----------------------\n" << std::endl;
-		std::cout << "1) Create Save File\n\n" << "2) Load Save File\n\n" << std::endl;
+		std::cout << "1) Create Save File\n\n" << "2) Load Save File\n\n" << "3) Return To Menu " << std::endl;
 		int userChoice = Menu::GetMenuChoice(1, 2);
 
 
@@ -257,6 +259,14 @@ void Menu::FileMenu()
 		{
 			Menu::ListSaveFiles();
 			Menu::LoadFromFile();
+			break;
+		}
+
+		case 3:
+		{
+			std::cout << "Returning To Menu..." << std::endl;
+			fileMenuRunning = false;
+
 			break;
 		}
 
