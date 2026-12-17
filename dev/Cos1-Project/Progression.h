@@ -18,4 +18,5 @@ public:
 
 	void ClearPlayer();
 
+	//Needs a constructor for default cases
 };

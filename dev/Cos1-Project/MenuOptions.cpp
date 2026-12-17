@@ -189,16 +189,25 @@ void Menu::SaveToFile(Progression& player)
 {
 	std::cout << "Input Save File Name: " << std::endl;
 	std::string input;
-	std::cin >> input;
+	std::getline(std::cin, input);
 	std::cout << '\n';
 	std::ofstream file("SaveFiles/" + input + ".txt");
 
 	if (file.is_open())
 	{
-		for (const auto& playerStory : player.playthrough )
-		{
-			file << playerStory << '\n';
-		}
+			if (player.playthrough[1] == "")
+			{
+				std::cout << "Player Has No Progresion";
+			}
+
+			else
+			{
+				for (const auto& playerStory : player.playthrough )
+				{
+					file << playerStory << '\n';
+				}
+		
+			}
 		std::cout << "#SaveFile succsesfuly created, progress has been saved.#" << std::endl;
 	}
 	else
