@@ -13,9 +13,6 @@ int main()
     bool menuRunning = true;
     bool gameRunning = true;
 
-    while (menuRunning)
-    {
-
     //Introduce the cinema, give a strange catch phrase that sounds alarming but also not.
     std::string welcomeMessage = "\t\t\t|----- Welcome To Kasper's Line Drive-in Cinema -----|";
     std::string cinemaCatchPhrase = " When The Sun Goes Down, Your Last Escape Under The Stars!";
@@ -24,6 +21,9 @@ int main()
     std::cout << welcomeMessage << "\n\n" << "\t\t~~~~~" << cinemaCatchPhrase << "~~~~~" << "\n\n(Press Enter To Start)" << std::endl;
     std::getline(std::cin,dummy);
         
+    while (menuRunning)
+    {
+
         
        
         std::cout << std::string(3, '\n');
@@ -41,10 +41,9 @@ int main()
             break;
 
         case 2:  std::cout << "Choice 2 Was Selected\n";
-            std::cout << std::string(5, '\n');
+            std::cout << std::string(15, '\n');
             Menu::FileMenu();
-
-            menuRunning = false;
+            std::cout << welcomeMessage << "\n\n" << "\t\t~~~~~" << cinemaCatchPhrase << "~~~~~" << std::endl;
             break;
 
         case 3: std::cout << "Choice 3 Was Selected\n";

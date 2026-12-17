@@ -241,7 +241,7 @@ void Menu::FileMenu()
 		std::vector<std::string> playerStory = { "Default response" };
 		std::cout << "File Menu Options:\n" << "----------------------\n" << std::endl;
 		std::cout << "1) Create Save File\n\n" << "2) Load Save File\n\n" << "3) Return To Menu " << std::endl;
-		int userChoice = Menu::GetMenuChoice(1, 2);
+		int userChoice = Menu::GetMenuChoice(1, 3);
 
 
 		switch (userChoice)
@@ -265,6 +265,7 @@ void Menu::FileMenu()
 		case 3:
 		{
 			std::cout << "Returning To Menu..." << std::endl;
+			std::cout << std::string(10, '\n');
 			fileMenuRunning = false;
 
 			break;
