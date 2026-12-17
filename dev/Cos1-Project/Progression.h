@@ -6,15 +6,16 @@
 class Progression
 {
 	std::vector<std::string> playthrough;
+	std::string storypart;
+	bool finished;
+	std::string choices;
 
 public:
 
-	std::vector<std::string> GetPlaythroughDescription(std::vector<std::string>& playerStory);
+	void UpdatePlayer(std::string _storypart, bool _finished, std::string _choices);
 
+	void SetPlaythrough(std::string storypart, bool finsihed, std::string choices);
 
-
-
-
-
+	void ClearPlayer();
 
 };

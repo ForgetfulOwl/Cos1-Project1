@@ -1,14 +1,49 @@
 #include "Progression.h"
 
-std::vector<std::string> Progression::GetPlaythroughDescription(std::vector<std::string>& playerStory)
+
+void Progression::UpdatePlayer(std::string _storypart, bool _finished, std::string _choices)
 {
-    std::vector<std::string> playerStoryChoices;
-
-    //push_back all story segments into one vector that can be read out. as well as formatted to save to file and read the same.
-
-
+    storypart = _storypart;
+    finished = _finished;
+    choices = _choices;
 
 
 
-    return playerStoryChoices;
+}
+
+void Progression::SetPlaythrough(std::string storypart, bool finsihed, std::string choices)
+{
+    std::string storyPartFinished;
+    if (finished)
+    {
+        storyPartFinished = "He Completed The Task";
+    }
+    else
+    {
+        storyPartFinished = "He Did Not Complete It Yet";
+    }
+
+    std::string updatedstring;
+    updatedstring = "When Patrick Chose To " + storypart + storyPartFinished + "And Had " + choices;
+    
+    playthrough.push_back(updatedstring);
+
+}
+
+void Progression::ClearPlayer()
+{
+    if (playthrough.empty())
+    {
+        std::cout << "Player Has No Story Progression." << std::endl;
+    }
+    else
+    {
+        playthrough.clear();
+        if (playthrough.empty())
+        {
+            std::cout << "Player Story Progression Reset." << std::endl;
+        }
+
+    }
+
 }

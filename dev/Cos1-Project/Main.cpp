@@ -4,7 +4,7 @@
 #include "DayCycle.h"
 #include "TaskList.h"
 #include <ctime>
-
+#include "Progression.h"
 
 int main()
 {
@@ -20,12 +20,11 @@ int main()
 
     std::cout << welcomeMessage << "\n\n" << "\t\t~~~~~" << cinemaCatchPhrase << "~~~~~" << "\n\n(Press Enter To Start)" << std::endl;
     std::getline(std::cin,dummy);
+
+    Progression player;
         
     while (menuRunning)
     {
-
-        
-       
         std::cout << std::string(3, '\n');
         Menu::DisplayMenu();
         int choice = Menu::GetMenuChoice(1, 4);
@@ -88,8 +87,9 @@ int main()
                 }
                 else
                 {
+                    player.UpdatePlayer()
                     bool taskCompleted = Day::DetermineTasksForDay(dayNumber,taskChoice);
-                    if (taskCompleted) { chapterMainTask++; }
+                    if (taskCompleted) { chapterMainTask++; player.UpdatePlayer()}
                    
                 }
                 break;
