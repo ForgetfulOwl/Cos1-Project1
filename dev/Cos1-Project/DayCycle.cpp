@@ -3,6 +3,8 @@
 #include "TaskList.h"
 #include "Story.h"
 #include "MenuOptions.h"
+#include "Progression.h"
+
 
 void Day::DisplayDay(unsigned int day)
 {

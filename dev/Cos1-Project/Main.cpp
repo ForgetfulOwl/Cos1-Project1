@@ -41,7 +41,7 @@ int main()
 
         case 2:  std::cout << "Choice 2 Was Selected\n";
             std::cout << std::string(15, '\n');
-            Menu::FileMenu();
+            Menu::FileMenu(player);
             std::cout << welcomeMessage << "\n\n" << "\t\t~~~~~" << cinemaCatchPhrase << "~~~~~" << std::endl;
             break;
 
@@ -87,9 +87,12 @@ int main()
                 }
                 else
                 {
-                    player.UpdatePlayer()
                     bool taskCompleted = Day::DetermineTasksForDay(dayNumber,taskChoice);
-                    if (taskCompleted) { chapterMainTask++; player.UpdatePlayer()}
+
+                    player.UpdatePlayer(Task::taskListDefaultName[taskChoice], taskCompleted, Story::resultOfChoiceMade);
+                    player.SetPlaythrough(Task::taskListDefaultName[taskChoice], taskCompleted, Story::resultOfChoiceMade);
+
+                    if (taskCompleted) { chapterMainTask++; }
                    
                 }
                 break;

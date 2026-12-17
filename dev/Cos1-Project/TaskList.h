@@ -20,13 +20,5 @@ class Task
 	
 	static void DisplayTaskList(unsigned int day);
 
-	
-
-	void IsCompleted();
-
-
-
-
-
 };
 

@@ -7,7 +7,11 @@
 class Story
 {
 public:
-	
+
+	//Story Results from tasks
+	 static std::string resultOfChoiceMade;
+
+
 	//day 1
 	 static void LoadPrologue();
 
@@ -33,5 +37,6 @@ public:
 	 static bool CheckWithCustomer(int day);
 
 	 static bool StorageRoomEncounter();
-};
 
+
+};

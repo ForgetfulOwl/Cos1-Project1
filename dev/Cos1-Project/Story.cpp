@@ -6,6 +6,7 @@
 #include "TaskList.h"
 #include "Progression.h"
 
+std::string Story::resultOfChoiceMade = "";
 
 void Story::LoadPrologue()
 {
@@ -114,23 +115,29 @@ bool Story::TakeOutGarbage(int day)
 	bool taskFinished = false;
 	std::cout << "start collecting the garbage bags from the concession stand, the nearby picnic tables, and the restrooms. Bringing each bag to the dumpster behind the main office building.\n\n ";
 	bool direction = Menu::TestOfFate();
+	std::string interractionResult;
+	std::string saveResult;
 	if (direction)
 	{
 		//Unlucky
-		std::cout << "As i picked up the last garbage bag hanging it over my shoulder. I felt it move... That caught me off guard. I didnt know what to do at first.\n\n Before i could react the bag shook on my shoulder and i dropped it. It made a thud as it hit the ground. transfixed on the bag I watched it wrestle slightly with the plastic. (if i made the right choice than this is where things would happen)" << std::endl;
+		interractionResult = "As i picked up the last garbage bag hanging it over my shoulder. I felt it move... That caught me off guard. I didnt know what to do at first.\n\n Before i could react the bag shook on my shoulder and i dropped it. It made a thud as it hit the ground. transfixed on the bag I watched it wrestle slightly with the plastic. (if i made the right choice than this is where things would happen)";
+		std::cout << interractionResult << std::endl;
 		taskFinished = true;
+		saveResult = "Something Weird Happend";
+		Story::resultOfChoiceMade = saveResult;
 	}
 	else
 	{
-		std::cout << "As i picked up the last garbage bag hanging it over my shoulder. I wiped a bead of sweat dripping down my face. I didnt even realize I had broken a sweat, I tossed the bag in the open dumpster and swung the lid shut.\n" << std::endl;
+		interractionResult = "As i picked up the last garbage bag hanging it over my shoulder. I wiped a bead of sweat dripping down my face. I didnt even realize I had broken a sweat, I tossed the bag in the open dumpster and swung the lid shut.\n";
+		std::cout << interractionResult << std::endl;
 		taskFinished = true;
+		saveResult = "Nothing Unusual Happend";
+		Story::resultOfChoiceMade = saveResult;
 			
 	}
 	if (day == 1) { Task::taskComplete[1] = true; }
 	if (day == 2) { Task::taskComplete[3] = true; }
 	std::cout << "\n-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~\n" << "\n\n(Press Enter To Continue)";
-
-	Progression.player.
 
 	Menu::ScreenBuffer();
 	

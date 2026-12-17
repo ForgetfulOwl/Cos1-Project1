@@ -2,6 +2,8 @@
 #include <string>
 #include <vector>
 #include <iostream>
+#include "Progression.h"
+
 
 namespace Menu
 {
@@ -21,9 +23,9 @@ namespace Menu
 
 	void LoadFromFile();
 
-	void SaveToFile(std::vector<std::string>& playerStory);
+	void SaveToFile(Progression& player);
 
-	void FileMenu();
+	void FileMenu(Progression& player);
 
 	std::string ListSaveFiles();
 }

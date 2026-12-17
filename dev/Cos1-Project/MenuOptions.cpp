@@ -7,6 +7,7 @@
 #include <sstream>
 #include <fstream>
 #include <filesystem>
+#include "Progression.h"
 
 namespace fs = std::filesystem;
 
@@ -184,7 +185,7 @@ void Menu::LoadFromFile()
 	
 }
 
-void Menu::SaveToFile(std::vector<std::string>& playerStory)
+void Menu::SaveToFile(Progression& player)
 {
 	std::cout << "Input Save File Name: " << std::endl;
 	std::string input;
@@ -194,7 +195,7 @@ void Menu::SaveToFile(std::vector<std::string>& playerStory)
 
 	if (file.is_open())
 	{
-		for (const auto& playerStory : playerStory )
+		for (const auto& playerStory : player.playthrough )
 		{
 			file << playerStory << '\n';
 		}
@@ -232,7 +233,7 @@ std::string Menu::ListSaveFiles()
 	return fileName;
 }
 
-void Menu::FileMenu()
+void Menu::FileMenu(Progression& player)
 {
 	bool fileMenuRunning = true;
 
@@ -249,8 +250,7 @@ void Menu::FileMenu()
 
 		case 1:
 		{
-		
-			Menu::SaveToFile(playerStory);
+			Menu::SaveToFile(player);
 
 			break;
 		}
