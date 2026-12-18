@@ -10,7 +10,7 @@ class Progression
 	std::string choices;
 
 public:
-	std::vector<std::string> playthrough = { "Default Case" };
+	std::vector<std::string> playthrough = {};
 
 	void UpdatePlayer(std::string _storypart, bool _finished, std::string _choices);
 

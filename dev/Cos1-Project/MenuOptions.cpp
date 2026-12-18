@@ -161,10 +161,11 @@ std::vector<std::string> Menu::CleanText(const std::vector<std::string>& story)
 
 void Menu::LoadFromFile()
 {
-	std::cout << "Choose A File To Load: " << std::endl;
+	std::cout << "\nChoose A File To Load: " << std::endl;
 	std::string fileToLoad;
+	std::getline(std::cin, fileToLoad);
 	std::string filePath = "SaveFiles/" + fileToLoad + ".txt";
-	std::ifstream inputFile(fileToLoad);
+	std::ifstream inputFile(filePath);
 
 	if (!inputFile.is_open())
 	{
@@ -182,7 +183,7 @@ void Menu::LoadFromFile()
 		}
 
 	}
-	
+	inputFile.close();
 }
 
 void Menu::SaveToFile(Progression& player)
@@ -195,7 +196,7 @@ void Menu::SaveToFile(Progression& player)
 
 	if (file.is_open())
 	{
-			if (player.playthrough[0] == "Default Case")
+			if (player.playthrough.empty())
 			{
 				std::cout << "No Progression Available To Save";
 				
@@ -207,7 +208,7 @@ void Menu::SaveToFile(Progression& player)
 				{
 					file << playerStory << '\n';
 				}
-				std::cout << "#SaveFile succsesfuly created, progress has been saved.#" << std::endl;
+				std::cout << "#SaveFile succsesfuly created\n Progress has been saved.#" << std::endl;
 		
 			}
 	}
@@ -226,20 +227,21 @@ std::string Menu::ListSaveFiles()
 	std::string fileName;
 	fs::path filePath = path;
 	bool foundSaveFile = false;
+	std::cout << "\nCurrent Save Files:\n";
 	for (const auto& existingSave : fs::directory_iterator(filePath))
 	{
 		if (existingSave.path().extension() == ".txt")
 		{
 			foundSaveFile = true;
-			std::cout << "Current Save Files:\n" << existingSave.path().filename().string();
+			std::cout << existingSave.path().filename().string() << std::endl;
 		}
 		
 	}
+		if (foundSaveFile == false)
+		{
+			std::cout << "No Save Files Found" << std::endl;
+		}
 
-	if (foundSaveFile == false)
-	{
-		std::cout << "No Save Files Found" << std::endl;
-	}
 	return fileName;
 }
 
@@ -249,7 +251,6 @@ void Menu::FileMenu(Progression& player)
 
 	while (fileMenuRunning)
 	{
-		std::vector<std::string> playerStory = { "Default response" };
 		std::cout << "File Menu Options:\n" << "----------------------\n" << std::endl;
 		std::cout << "1) Create Save File\n\n" << "2) Load Save File\n\n" << "3) Return To Menu " << std::endl;
 		int userChoice = Menu::GetMenuChoice(1, 3);

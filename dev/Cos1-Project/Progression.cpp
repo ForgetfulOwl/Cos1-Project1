@@ -16,15 +16,15 @@ void Progression::SetPlaythrough(std::string storypart, bool finsihed, std::stri
     std::string storyPartFinished;
     if (finished)
     {
-        storyPartFinished = "He Completed The Task";
+        storyPartFinished = " He Completed The Task";
     }
     else
     {
-        storyPartFinished = "He Did Not Complete It Yet";
+        storyPartFinished = " He Did Not Complete It Yet";
     }
 
     std::string updatedstring;
-    updatedstring = "When Patrick Chose To " + storypart + storyPartFinished + "And Had " + choices;
+    updatedstring = "When Patrick Chose To " + storypart + storyPartFinished + " And " + choices;
     
     playthrough.push_back(updatedstring);
 

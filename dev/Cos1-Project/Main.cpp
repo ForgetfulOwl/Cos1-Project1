@@ -178,10 +178,7 @@ int main()
         {
             menuRunning = true;
         }
-        else
-        {
-            gameRunning = false;
-        }
+       
        
         
         //TODO clean up all comments that arent needed

@@ -150,6 +150,7 @@ bool Story::FixSpeakerBox(int day)
 	bool taskFinished = false;
 	int randomCar = rand() % 5 + 1;
 	std::string carType;
+	std::string saveResult;
 	if (randomCar < 2)
 	{
 		carType = "Purple car, Hard to see though its definetly an SUV. ";
@@ -166,13 +167,16 @@ bool Story::FixSpeakerBox(int day)
 	{
 		//Unlucky
 		std::cout << "The sound coming from the speaker suddenly went high pitch and the sound was piercing to my ears. Before I could unplug it the speaker popped giving off a small bit of smoke. Which was pretty alarming. The black car next to me rolled its window down...(if i made the right choice than this is where things would happen)" << std::endl;
+		saveResult = "Something Weird Happend";
+		Story::resultOfChoiceMade = saveResult;
 		taskFinished = true;
 	}
 	else
 	{
 		//Lucky
 		std::cout << "The sound coming from the speaker luckily didnt sound like anything and just a weird noise. I unplugged the speaker from the rest of the pole box. Connected the recevier I brought with and placed the portable speaker on the pole. who ever was in the black car ddint say or do anything so I left it there and returned to the office area." << std::endl;
-
+		saveResult = "Nothing Unusual Happend";
+		Story::resultOfChoiceMade = saveResult;
 		taskFinished = true;
 	}
 	if (day == 1) { Task::taskComplete[2] = true; }
@@ -190,6 +194,7 @@ bool Story::CheckWithCustomer(int day)
 	std::string randomAisle;
 	std::string randomIssue;
 	int randomCustomer = rand() % 5 + 1;
+	std::string saveResult;
 	if (randomCustomer < 3)
 	{
 		randomIssue = "car infront of the customer is blocking there view";
@@ -207,12 +212,16 @@ bool Story::CheckWithCustomer(int day)
 	{
 		//Unlucky
 		std::cout << "Approaching the customer I had an Imediate feeling of dread wash over me. Something was horribly wrong. I noticed it almost to late. The customers hand was wrong. It had more fingers than any human could possibly have on one hand. I counted 12 before the hand disappeared behind the window as the window rolled up. (Insert big scary thing to decide)" << std::endl;
+		saveResult = "Something Weird Happend";
+		Story::resultOfChoiceMade = saveResult;
 		taskFinished = true;
 	}
 	else
 	{
 		//Lucky
 		std::cout << "Approaching the customer I noticed the problem straight away. A truck was parked too close and directly infront of a smaller sedan. So the small car could not see past the truck. Disgruntled they had music playing at a volume loud enough to disturb the guests in the immediate area. Which led to the Truck needing to be relocated. No problem. After directing the guest in the truck to another parking slot. I headed back to the main office." << std::endl;
+		saveResult = "Nothing Unusual Happend";
+		Story::resultOfChoiceMade = saveResult;
 		taskFinished = true;
 	}
 	if (day == 1) { Task::taskComplete[3] = true; }
@@ -295,7 +304,7 @@ bool Story::FinishFirstDay()
 
 	Menu::Pause();
 	//Construct a successful day then add a specific list for things
-	std::cout << "if you see this Congrats! you have finished the first day of the game. From this point on the rest of the game is in development and currently incomplete. I will tell you this: Patrick has decided to return to the cinema tomorrow night... After how the night went he realized he couldint leave till he had another job. WHile he looked during the day he will return... " << std::endl;
+	std::cout << "if you see this Congrats! you have finished the first day of the game\n\n. From this point on the rest of the game is in development and currently incomplete.\t I will tell you this: Patrick has decided to return to the cinema tomorrow night... \n\nAfter how the night went he realized he couldint leave till he had another job. \nWhile he looked during the day he will return... " << std::endl;
 	dayOnefinished = true;
 
 	return dayOnefinished;
