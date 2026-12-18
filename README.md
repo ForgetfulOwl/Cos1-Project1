@@ -59,4 +59,19 @@ Addressing that issue along with creating an additional reusable menu to give mo
 
 ### Week 4
 
-My final stand up...
+Final Update, Lets get to it.  
+  
+Overview/Wrap-up/Challenges/Take-away:
+
+THE biggest challenge going into this week was getting the file I/O up and running along with the secondary goal of finalizing the text prompts and how they appear.  
+  
+Accomplished the text prompts portion on Monday. I ended up deciding to take a day off work and hit the project for as long as possible. It paid off and it is formatted appropriately and in a state I can work with in the future. The File I/O was definitely tough. Kept solving one problem and running into another.  
+  
+For example got save working but only for a default case I made to prove it worked... Ha woops got to include the project parts I want saved now. So made a whole new class called Progression with 4 new methods (SaveToFile, LoadFromFile, DisplayFileList, UpdatePlayer) to accomplish that. Modifying some existing classes to take that new info.  
+  
+Than I needed to translate the story to serialize and deserialize into a save format I was comfortable with... Decided on going with Task names as a string, a bool used to determine if the task was accomplished, and a short string to establish if anything weird happened. So it looked like "Pay phone bill | 1 | phone was not real". Which was a format I could reuse and build on like David suggested. 
+
+Once I got everything to a good stopping point the bugs came out and said hi. So dealt with those for awhile and yes working menus with working file i/o.  
+
+Future:
+So before even starting this project I planned on working on it past this month and doing as much as i can to it. So I did spend a good portion of the month structuring it for reuse to implement more than 1 day. Including A longer list of rules. movies effecting the day in some way. More tasks that add on each day as the game progresses. In the end this project has been very fun and challenging with logic flow and function suage. Thank you for the feedback again everyone. Cheers!
