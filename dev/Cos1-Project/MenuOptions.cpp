@@ -279,7 +279,7 @@ void Menu::FileMenu(Progression& player)
 	while (fileMenuRunning)
 	{
 		std::cout << "File Menu Options:\n" << "----------------------\n" << std::endl;
-		std::cout << "1) Create Save File\n\n" << "2) Load Save File\n\n" << "3) Return To Menu " << std::endl;
+		std::cout << "1) Create Save File\n\n" << "2) Load Save File\n\n" << "3) Return To Menu \n\n" << "4) Clear Current File" << std::endl;
 		int userChoice = Menu::GetMenuChoice(1, 4);
 
 
@@ -310,11 +310,12 @@ void Menu::FileMenu(Progression& player)
 		}
 		case 4:
 		{
-			std::cout << "Displaying Active Player File: \n";
+			player.ClearPlayer();
+			/*std::cout << "Displaying Active Player File: \n";
 			for (const auto& progress : player.playthrough)
 			{
 				std::cout << progress << '\n';
-			}
+			}*/
 
 			break;
 		}

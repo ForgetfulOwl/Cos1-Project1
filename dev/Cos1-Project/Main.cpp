@@ -164,7 +164,7 @@ int main()
             //Run chapter interruption
         }
         
-        if (chapterMainTask == 3)
+        if (chapterMainTask == 3 && taskChoice != 4)
         {
             if (dayNumber == 1)
             {

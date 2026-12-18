@@ -16,7 +16,7 @@ public:
 
 	void SetPlaythrough(std::string storypart, bool finsihed, std::string choices);
 
-	void ClearPlayer(Progression player);
+	void ClearPlayer();
 
 	void LoadStoryState(const std::string& history);
 

@@ -35,18 +35,27 @@ void Progression::SetPlaythrough(std::string storypart, bool finished, std::stri
 
 }
 
-void Progression::ClearPlayer(Progression player)
+void Progression::ClearPlayer()
 {
     if (playthrough.empty())
     {
-        std::cout << "Player Has No Story Progression." << std::endl;
+        std::cout << "\nPlayer Has No Story Progression.\n" << std::endl;
     }
     else
     {
         playthrough.clear();
         if (playthrough.empty())
         {
-            std::cout << "Player Story Progression Reset." << std::endl;
+            std::cout << "\nPlayer Story Progression Reset.\n" << std::endl;
+            for (int i = 1; i < Task::taskListDefaultName.size(); i++)
+            {
+                if (Task::taskComplete[i] == true)
+                {
+                    Task::taskComplete[i] = false;
+                    
+                }
+            }
+
         }
 
     }
