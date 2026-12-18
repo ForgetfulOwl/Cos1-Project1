@@ -21,12 +21,12 @@ namespace Menu
 
 	std::vector<std::string> CleanText(const std::vector<std::string>& story);
 
-	void LoadFromFile();
+	void LoadFromFile(Progression& player);
 
 	void SaveToFile(Progression& player);
 
 	void FileMenu(Progression& player);
 
-	std::string ListSaveFiles();
+	void ListSaveFiles();
 }
 

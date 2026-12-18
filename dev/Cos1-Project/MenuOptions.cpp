@@ -15,7 +15,7 @@ void Menu::DisplayMenu()
 {
 	std::cout << "Your Just In Time. What'll It Be Today?\n" << "-----------------------------------" << std::endl;
 
-	std::cout << "1) Start Your Shift\n\n" << "2) See Choices Made or save file\n\n" << "3) Load Previous Shift\n\n" << "4) I'm Not Staying Tonight! (Exit)\n" << std::endl;
+	std::cout << "1) Start Your Shift\n\n" << "2) Save or Load File\n\n" << "3) See Choices Made\n\n" << "4) I'm Not Staying Tonight! (Exit)\n" << std::endl;
 
 }
 
@@ -159,58 +159,73 @@ std::vector<std::string> Menu::CleanText(const std::vector<std::string>& story)
 	return adjustedStory;
 }
 
-void Menu::LoadFromFile()
+void Menu::LoadFromFile(Progression& player)
 {
 	std::cout << "\nChoose A File To Load: " << std::endl;
 	std::string fileToLoad;
+	std::string line;
+	std::vector<std::string> tempvec;
 	std::getline(std::cin, fileToLoad);
+	std::cout << std::string(3, '\n');
+
+	if (fileToLoad.empty())
+	{
+		std::cout << "Input An Active File Name To Continue";
+		return;
+	}
+
 	std::string filePath = "SaveFiles/" + fileToLoad + ".txt";
 	std::ifstream inputFile(filePath);
 
 	if (!inputFile.is_open())
 	{
 		std::cout << "File was not opened correctly" << std::endl;
-		
+		return;
 	}
-
-	if (fileToLoad != "")
+	
+	while (std::getline(inputFile, line))
+	//if (fs::exists(fileToLoad) && fs::is_regular_file(fileToLoad))
 	{
-		fileToLoad = fileToLoad + ".txt";
-		if (fs::exists(fileToLoad) && fs::is_regular_file(fileToLoad))
-		{
-			std::ifstream fileName(fileToLoad);
-
-		}
+		tempvec.push_back(line);
 
 	}
+
+	if (!inputFile.bad())
+	{
+		player.playthrough = tempvec;
+		std::cout << "File Has Loaded Succesfuly" << std::endl;
+	}
+	else
+	{
+		std::cout << "Error reading save file.\n";
+	}
+	
 	inputFile.close();
 }
 
 void Menu::SaveToFile(Progression& player)
 {
-	std::cout << "Input Save File Name: " << std::endl;
+	std::cout << "\nInput Save File Name: " << std::endl;
 	std::string input;
 	std::getline(std::cin, input);
 	std::cout << '\n';
+
+	if (player.playthrough.empty())
+	{
+		std::cout << "No Progression Available To Save";
+		return;
+	}
+
 	std::ofstream file("SaveFiles/" + input + ".txt");
 
 	if (file.is_open())
 	{
-			if (player.playthrough.empty())
-			{
-				std::cout << "No Progression Available To Save";
-				
-			}
-
-			else
-			{
-				for (const auto& playerStory : player.playthrough )
-				{
-					file << playerStory << '\n';
-				}
-				std::cout << "#SaveFile succsesfuly created\n Progress has been saved.#" << std::endl;
+		for (const auto& playerStory : player.playthrough )
+		{
+			file << playerStory << '\n';
+		}
+		std::cout << "#SaveFile succsesfuly created\n Progress has been saved.#" << std::endl;
 		
-			}
 	}
 	else
 	{
@@ -221,17 +236,17 @@ void Menu::SaveToFile(Progression& player)
 
 }
 
-std::string Menu::ListSaveFiles()
+void Menu::ListSaveFiles()
 {
 	std::string path = "./SaveFiles";
-	std::string fileName;
 	fs::path filePath = path;
 	bool foundSaveFile = false;
 	std::cout << "\nCurrent Save Files:\n";
 	for (const auto& existingSave : fs::directory_iterator(filePath))
 	{
-		if (existingSave.path().extension() == ".txt")
+		if (existingSave.is_regular_file() && existingSave.path().extension() == ".txt")
 		{
+			
 			foundSaveFile = true;
 			std::cout << existingSave.path().filename().string() << std::endl;
 		}
@@ -241,8 +256,6 @@ std::string Menu::ListSaveFiles()
 		{
 			std::cout << "No Save Files Found" << std::endl;
 		}
-
-	return fileName;
 }
 
 void Menu::FileMenu(Progression& player)
@@ -253,7 +266,7 @@ void Menu::FileMenu(Progression& player)
 	{
 		std::cout << "File Menu Options:\n" << "----------------------\n" << std::endl;
 		std::cout << "1) Create Save File\n\n" << "2) Load Save File\n\n" << "3) Return To Menu " << std::endl;
-		int userChoice = Menu::GetMenuChoice(1, 3);
+		int userChoice = Menu::GetMenuChoice(1, 4);
 
 
 		switch (userChoice)
@@ -269,7 +282,7 @@ void Menu::FileMenu(Progression& player)
 		case 2:
 		{
 			Menu::ListSaveFiles();
-			Menu::LoadFromFile();
+			Menu::LoadFromFile(player);
 			break;
 		}
 
@@ -281,7 +294,17 @@ void Menu::FileMenu(Progression& player)
 
 			break;
 		}
+		case 4:
+		{
+			std::cout << "Displaying Active Player File: \n";
+			for (const auto& progress : player.playthrough)
+			{
+				std::cout << progress << '\n';
+			}
 
+			break;
+		}
+		
 		}
 	}
 }

@@ -11,7 +11,7 @@ void Progression::UpdatePlayer(std::string _storypart, bool _finished, std::stri
 
 }
 
-void Progression::SetPlaythrough(std::string storypart, bool finsihed, std::string choices)
+void Progression::SetPlaythrough(std::string storypart, bool finished, std::string choices)
 {
     std::string storyPartFinished;
     if (finished)
@@ -30,7 +30,7 @@ void Progression::SetPlaythrough(std::string storypart, bool finsihed, std::stri
 
 }
 
-void Progression::ClearPlayer()
+void Progression::ClearPlayer(Progression player)
 {
     if (playthrough.empty())
     {

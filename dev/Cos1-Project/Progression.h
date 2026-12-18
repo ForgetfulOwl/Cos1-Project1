@@ -16,7 +16,7 @@ public:
 
 	void SetPlaythrough(std::string storypart, bool finsihed, std::string choices);
 
-	void ClearPlayer();
+	void ClearPlayer(Progression player);
 
 	//Needs a constructor for default cases
 };
