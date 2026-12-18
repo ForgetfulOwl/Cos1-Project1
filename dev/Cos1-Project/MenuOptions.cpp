@@ -195,9 +195,10 @@ void Menu::SaveToFile(Progression& player)
 
 	if (file.is_open())
 	{
-			if (player.playthrough[1] == "")
+			if (player.playthrough[0] == "Default Case")
 			{
-				std::cout << "Player Has No Progresion";
+				std::cout << "No Progression Available To Save";
+				
 			}
 
 			else
@@ -206,9 +207,9 @@ void Menu::SaveToFile(Progression& player)
 				{
 					file << playerStory << '\n';
 				}
+				std::cout << "#SaveFile succsesfuly created, progress has been saved.#" << std::endl;
 		
 			}
-		std::cout << "#SaveFile succsesfuly created, progress has been saved.#" << std::endl;
 	}
 	else
 	{

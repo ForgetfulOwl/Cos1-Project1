@@ -27,7 +27,7 @@ public:
 
 	 static void DayInterruption(int day);
 
-	 static void FinishFirstDay();
+	 static bool FinishFirstDay();
 
 	 //default tasks to be used each day
 	 static bool TakeOutGarbage(int day);

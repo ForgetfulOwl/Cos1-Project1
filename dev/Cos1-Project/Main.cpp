@@ -13,6 +13,14 @@ int main()
     bool menuRunning = true;
     bool gameRunning = true;
 
+    bool taskMenuRunningDay = false;
+    unsigned int chapterMainTask = 0;
+    bool dayTasksFinished = false;
+    unsigned int dayNumber = 1;
+    bool mainTaskTriggered = false;
+
+    Progression player;
+
     //Introduce the cinema, give a strange catch phrase that sounds alarming but also not.
     std::string welcomeMessage = "\t\t\t|----- Welcome To Kasper's Line Drive-in Cinema -----|";
     std::string cinemaCatchPhrase = " When The Sun Goes Down, Your Last Escape Under The Stars!";
@@ -21,7 +29,9 @@ int main()
     std::cout << welcomeMessage << "\n\n" << "\t\t~~~~~" << cinemaCatchPhrase << "~~~~~" << "\n\n(Press Enter To Start)" << std::endl;
     std::getline(std::cin,dummy);
 
-    Progression player;
+    while (gameRunning)
+    {
+
         
     while (menuRunning)
     {
@@ -37,6 +47,8 @@ int main()
             Menu::StartGame();
 
             menuRunning = false;
+            taskMenuRunningDay = true;
+
             break;
 
         case 2:  std::cout << "Choice 2 Was Selected\n";
@@ -57,23 +69,16 @@ int main()
 
     }
 
-    bool taskMenuRunningDay = true;
-    unsigned int chapterMainTask = 0;
-    bool dayTasksFinished = false;
-    unsigned int dayNumber = 1;
-    bool mainTaskTriggered = false;
-
-    while (gameRunning)
-    {
-
+        bool dayOneFinished = false;
         while (taskMenuRunningDay)
         {
             Day::DisplayDay(dayNumber);
 
             Task::DisplayTaskList(dayNumber);
+            std::cout << "4) Return To Main Menu\n\t~The Cinema Can Wait\n\n";
 
             std::cout << "Task Chosen: ";
-            unsigned int taskChoice = Menu::GetMenuChoice(1, 3);
+            unsigned int taskChoice = Menu::GetMenuChoice(1, 4);
             std::cout << "\n I Decided to ";
             //std::vector<std::string> choicesMade;
             //Make it so each case is a function so each day is called elsewhere and frees up the main. 
@@ -108,6 +113,10 @@ int main()
                 else
                 {
                     bool taskCompleted = Day::DetermineTasksForDay(dayNumber, taskChoice);
+
+                    player.UpdatePlayer(Task::taskListDefaultName[taskChoice], taskCompleted, Story::resultOfChoiceMade);
+                    player.SetPlaythrough(Task::taskListDefaultName[taskChoice], taskCompleted, Story::resultOfChoiceMade);
+
                     if (taskCompleted) { chapterMainTask++; }
                 }
                 break;
@@ -123,10 +132,22 @@ int main()
                 else
                 {
                     bool taskCompleted = Day::DetermineTasksForDay(dayNumber, taskChoice);
+
+                    player.UpdatePlayer(Task::taskListDefaultName[taskChoice], taskCompleted, Story::resultOfChoiceMade);
+                    player.SetPlaythrough(Task::taskListDefaultName[taskChoice], taskCompleted, Story::resultOfChoiceMade);
+
                     if (taskCompleted) { chapterMainTask++; }
                 }
                 break;
             }
+            case 4:
+
+                std::cout << "Return To Menu..." << std::endl;
+                std::cout << std::string(10, '\n');
+                taskMenuRunningDay = false;
+                menuRunning = true;
+
+                break;
             }
         
         if (chapterMainTask == 1 && dayNumber == 1 && !mainTaskTriggered)
@@ -143,7 +164,7 @@ int main()
         {
             if (dayNumber == 1)
             {
-            Story::FinishFirstDay();
+            dayOneFinished = Story::FinishFirstDay();
             dayTasksFinished = true;
             taskMenuRunningDay = false;
             //dayNumber += 1;
@@ -153,13 +174,17 @@ int main()
             }
         }
         }
-        //TODO implement file i/o
+        if (!dayOneFinished)
+        {
+            menuRunning = true;
+        }
+        else
+        {
+            gameRunning = false;
+        }
+       
+        
         //TODO clean up all comments that arent needed
-
-
-
-
-        gameRunning = false;
         //TODO First day object to hold the day of the week and the time of day as a string
 
         //TODO have task list of 4 tasks that start at 9pm in game.

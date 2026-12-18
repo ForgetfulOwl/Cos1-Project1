@@ -272,8 +272,9 @@ bool Story::StorageRoomEncounter()
 	return interruptionFinished;
 }
 
-void Story::FinishFirstDay()
+bool Story::FinishFirstDay()
 {
+	bool dayOnefinished = false;
 	std::vector<std::string> finishFirstDay = { "\tJeremy appeared behind me and tapped on my shoulder as I was watching the movie. Hey Patrick good job today! Roger is in the office and wants to see you. were going to start Egress shortly and start sending these people home.", " He reached out and handed me a snickers. I thanked Jeremy and asked him if tonight went as well as it should have. Unsure of what I meant Jeremy looked at me with a slight confusion. The list, the rules list. What and why do we have to use and follow these? I dont even know if I broke any or.", " Jeremy stopped me and said - Patrick the rules are here for a reason.I dont doubt they sound confusing and as long as you responded to each correctly everything will be ok. (What does that mean Jeremy ? ) I asked him.What happens if a rule is broken ?", "He repsonded.we have small problems that come up and are dealt with.nothing we here at Kasper's Line Drive-in Cinema cant handle. Rest assured.", "That response left me feeling weird and not entierly convinced.He gave me a pat on the shoulder before walking off towards the projection booth.Well I guess thats that.I went over to the office to meet with Roger." };
 
 	for (const auto& cleanStorySeg : finishFirstDay)
@@ -285,7 +286,7 @@ void Story::FinishFirstDay()
 	Menu::Pause();
 		
 		
-	std::vector<std::string> firstDayFinisedTalkWithRoger = { "\tWalking through the office side door Roger was in the small office around the corner from the front counter where cinema customer service was located.Hey Patrick it looks like you had a good day out there.Your all in one piece. (Yea The snickers helped put me back together ha.) I responded Yeah it was not what I expected and the time went by kind of slow.Roger said That feeling is kind of natural here.", " The cinema kind of gives you a feeling you've stepped into another world sometimes.He started staring into the corner of the room before his attention snapped back to me.Either way good job today we'll see you same time tomrrow have a good rest you'll need it. (Yeah sleep should come easy enough now if im not tired enough from what today has been)", " I thanked Roger and left after receiving a firmhandshake and a starting bonus.That was a welcomed suprise and put me a tad bit more at ease.I got in my car took off my radio and tools and such put it in the back set for now.Ill get a bag or something for it later.Turned the car on and went home...  " };
+	std::vector<std::string> firstDayFinisedTalkWithRoger = { "\tWalking through the office side door Roger was in the small office around the corner from the front counter where cinema customer service was located.Hey Patrick it looks like you had a good day out there.Your all in one piece. (Yea The snickers helped put me back together ha.) I responded Yeah it was not what I expected and the time went by kind of slow.Roger said That feeling is kind of natural here.", " The cinema kind of gives you a feeling you've stepped into another world sometimes.He started staring into the corner of the room before his attention snapped back to me.Either way good job today we'll see you same time tomrrow have a good rest you'll need it. (Yeah sleep should come easy enough now if im not tired enough from what today has been)", " I thanked Roger and left after receiving a firmhandshake and a starting bonus.That was a welcomed suprise and put me a tad bit more at ease.I got in my car took off my radio and tools and such put it in the back seat for now.Ill get a bag or something for it later. I Turned the car on and went home...  " };
 
 	for (const auto& cleanStorySeg : firstDayFinisedTalkWithRoger)
 	{
@@ -295,4 +296,7 @@ void Story::FinishFirstDay()
 	Menu::Pause();
 	//Construct a successful day then add a specific list for things
 	std::cout << "if you see this Congrats! you have finished the first day of the game. From this point on the rest of the game is in development and currently incomplete. I will tell you this: Patrick has decided to return to the cinema tomorrow night... After how the night went he realized he couldint leave till he had another job. WHile he looked during the day he will return... " << std::endl;
+	dayOnefinished = true;
+
+	return dayOnefinished;
 }

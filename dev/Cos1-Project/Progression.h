@@ -6,11 +6,11 @@
 class Progression
 {
 	std::string storypart;
-	bool finished;
+	bool finished = false;
 	std::string choices;
 
 public:
-	std::vector<std::string> playthrough;
+	std::vector<std::string> playthrough = { "Default Case" };
 
 	void UpdatePlayer(std::string _storypart, bool _finished, std::string _choices);
 
