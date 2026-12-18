@@ -8,6 +8,8 @@
 #include <fstream>
 #include <filesystem>
 #include "Progression.h"
+#include "TaskList.h"
+
 
 namespace fs = std::filesystem;
 
@@ -193,6 +195,16 @@ void Menu::LoadFromFile(Progression& player)
 	if (!inputFile.bad())
 	{
 		player.playthrough = tempvec;
+
+		for (int i = 1; i < Task::taskComplete.size(); i++)
+		{
+			Task::taskComplete[i] = false;
+		}
+
+		for (const auto& recording : player.playthrough)
+		{
+			player.LoadStoryState(recording);
+		}
 		std::cout << "File Has Loaded Succesfuly" << std::endl;
 	}
 	else
@@ -201,6 +213,8 @@ void Menu::LoadFromFile(Progression& player)
 	}
 	
 	inputFile.close();
+
+
 }
 
 void Menu::SaveToFile(Progression& player)

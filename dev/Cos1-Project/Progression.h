@@ -18,5 +18,7 @@ public:
 
 	void ClearPlayer(Progression player);
 
+	void LoadStoryState(const std::string& history);
+
 	//Needs a constructor for default cases
 };
