@@ -22,6 +22,7 @@ void Task::DisplayTaskList(unsigned int day)
 				status = taskComplete[i] ? " [X]" : " [O]";
 				std::cout << j << ") " << taskListDefaultName[i] << status << "\t\n\t ~" << taskListDefaultDescription[i] << '\n' << std::endl;
 				j++;
+				
 			}
 			break;
 
@@ -76,61 +77,6 @@ void Task::DisplayTaskList(unsigned int day)
 Menu::ScreenBuffer();
 
 }
-
-//void Task::StartTaskFromList(unsigned int userchoice)
-//{
-//	std::cout << taskListDefaultName[userchoice];
-//	switch (userchoice)
-//	{
-//	case 1:
-//	}
-//}
-
-
-
-
-
-
-
-//std::string Task::GetDescription() const
-//{
-//    return taskDescription;
-//}
-
-//TODO
-void Task::IsCompleted()
-{
-	//if the task is done set check box to done
-	if (int x = 0)
-	{
-		std::string checkbox = "[X]";
-	}
-	else
-	{
-		std::cout << "Task is not yet completed";
-	}
-}
-
-//
-//void Task::SetDescription(const std::string& desc)
-//{
-//    taskDescription = desc;
-//}
-
-
-//
-//
-//
-//
-//void TaskList::AddTask()
-//{
-//
-//}
-//
-//std::vector<Task> TaskList::GetTasks() const
-//{
-//    return std::vector<Task>();
-//}
 
 
 

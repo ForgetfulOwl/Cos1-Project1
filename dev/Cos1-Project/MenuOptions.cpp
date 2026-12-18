@@ -5,15 +5,19 @@
 #include "Story.h"
 #include "DayCycle.h"
 #include <sstream>
+#include <fstream>
+#include <filesystem>
+#include "Progression.h"
+#include "TaskList.h"
 
 
+namespace fs = std::filesystem;
 
 void Menu::DisplayMenu()
 {
-	std::cout << "Your Just In Time. What'll It Be Today?\n" << std::endl;
+	std::cout << "Your Just In Time. What'll It Be Today?\n" << "-----------------------------------" << std::endl;
 
-	std::cout << "1) Start Your Shift\n\n" << "2) See Choices Made\n\n" << "3) Load Previous Shift\n\n" << "4) I'm Not Staying Tonight! (Exit)" << std::endl;
-
+	std::cout << "1) Start Your Shift\n\n" << "2) Save or Load File\n\n" << "3) See Choices Made (Not Implemented Yet)\n\n" << "4) I'm Not Staying Tonight! (Exit)\n" << std::endl;
 
 }
 
@@ -102,28 +106,23 @@ bool Menu::StartGame()
 	return true;
 }
 
-void Menu::StartTask(unsigned int userchoice)
-{
-
-}
-
 bool Menu::TestOfFate()
 {
 	unsigned int testOfFate = rand() % 10 + 1;
 	bool resultingFate = false;
-	std::cout << "(Testing Method: the random draw is: " << testOfFate << ")\n" << std::endl;
+	//std::cout << "(Testing Method: the random draw is: " << testOfFate << ")\n" << std::endl;
 
 	if (testOfFate < 4 || testOfFate > 7)
 	{
 		//Unlucky
-		std::cout << " Result: Your Luck Has Ended!\n " << std::endl;
+		//std::cout << " Result: Your Luck Has Ended!\n " << std::endl;
 		resultingFate = true;
 	}
 
 	else
 	{
 		//Lucky
-		std::cout << "Result: Your Luck Is Pushing. How Long Till Its Gone?\n " << std::endl;
+		//std::cout << "Result: Your Luck Is Pushing. How Long Till Its Gone?\n " << std::endl;
 	}
 
 	return resultingFate;
@@ -140,14 +139,14 @@ std::vector<std::string> Menu::CleanText(const std::vector<std::string>& story)
 		std::string word;
 		std::string wrappedParagraph;
 		size_t linelength = 0;
-		const int maxLineLength = 60;
+		const int maxLineLength = 80;
 
 		while (stream >> word)
 		{
 		
 			if (linelength + word.length() + 1 > maxLineLength)
 			{
-				wrappedParagraph += "\n\n  ||  ";
+				wrappedParagraph += "\n\n";
 				linelength = 0;
 			}
 			wrappedParagraph += word;
@@ -162,18 +161,166 @@ std::vector<std::string> Menu::CleanText(const std::vector<std::string>& story)
 	return adjustedStory;
 }
 
-//void Menu::DaySelector()
-//{
-//	Day currentDay;
-//
-//	if (StartGame())
-//	{
-//		currentDay.GetDay(1);
-//	}
-//	else
-//	{
-//		//Read i/o file for correct day to load
-//	}
-//}
+void Menu::LoadFromFile(Progression& player)
+{
+	std::cout << "\nChoose A File To Load: " << std::endl;
+	std::string fileToLoad;
+	std::string line;
+	std::vector<std::string> tempvec;
+	std::getline(std::cin, fileToLoad);
+	std::cout << std::string(3, '\n');
 
+	if (fileToLoad.empty())
+	{
+		std::cout << "Input An Active File Name To Continue";
+		return;
+	}
+
+	std::string filePath = "SaveFiles/" + fileToLoad + ".txt";
+	std::ifstream inputFile(filePath);
+
+	if (!inputFile.is_open())
+	{
+		std::cout << "File was not opened correctly" << std::endl;
+		return;
+	}
+	
+	while (std::getline(inputFile, line))
+	//if (fs::exists(fileToLoad) && fs::is_regular_file(fileToLoad))
+	{
+		tempvec.push_back(line);
+
+	}
+
+	if (!inputFile.bad())
+	{
+		player.playthrough = tempvec;
+
+		for (int i = 1; i < Task::taskComplete.size(); i++)
+		{
+			Task::taskComplete[i] = false;
+		}
+
+		for (const auto& recording : player.playthrough)
+		{
+			player.LoadStoryState(recording);
+		}
+		std::cout << "File Has Loaded Succesfuly" << std::endl;
+	}
+	else
+	{
+		std::cout << "Error reading save file.\n";
+	}
+	
+	inputFile.close();
+
+
+}
+
+void Menu::SaveToFile(Progression& player)
+{
+	std::cout << "\nInput Save File Name: " << std::endl;
+	std::string input;
+	std::getline(std::cin, input);
+	std::cout << '\n';
+
+	if (player.playthrough.empty())
+	{
+		std::cout << "No Progression Available To Save";
+		return;
+	}
+
+	std::ofstream file("SaveFiles/" + input + ".txt");
+
+	if (file.is_open())
+	{
+		for (const auto& playerStory : player.playthrough )
+		{
+			file << playerStory << '\n';
+		}
+		std::cout << "#SaveFile succsesfuly created\n Progress has been saved.#" << std::endl;
+		
+	}
+	else
+	{
+		std::cout << "Failed to open file" << std::endl;
+	}
+	std::cout << '\n';
+	file.close();
+
+}
+
+void Menu::ListSaveFiles()
+{
+	std::string path = "./SaveFiles";
+	fs::path filePath = path;
+	bool foundSaveFile = false;
+	std::cout << "\nCurrent Save Files:\n";
+	for (const auto& existingSave : fs::directory_iterator(filePath))
+	{
+		if (existingSave.is_regular_file() && existingSave.path().extension() == ".txt")
+		{
+			
+			foundSaveFile = true;
+			std::cout << existingSave.path().filename().string() << std::endl;
+		}
+		
+	}
+		if (foundSaveFile == false)
+		{
+			std::cout << "No Save Files Found" << std::endl;
+		}
+}
+
+void Menu::FileMenu(Progression& player)
+{
+	bool fileMenuRunning = true;
+
+	while (fileMenuRunning)
+	{
+		std::cout << "File Menu Options:\n" << "----------------------\n" << std::endl;
+		std::cout << "1) Create Save File\n\n" << "2) Load Save File\n\n" << "3) Return To Menu \n\n" << "4) Clear Current File" << std::endl;
+		int userChoice = Menu::GetMenuChoice(1, 4);
+
+
+		switch (userChoice)
+		{
+
+		case 1:
+		{
+			Menu::SaveToFile(player);
+
+			break;
+		}
+
+		case 2:
+		{
+			Menu::ListSaveFiles();
+			Menu::LoadFromFile(player);
+			break;
+		}
+
+		case 3:
+		{
+			std::cout << "Returning To Menu..." << std::endl;
+			std::cout << std::string(10, '\n');
+			fileMenuRunning = false;
+
+			break;
+		}
+		case 4:
+		{
+			player.ClearPlayer();
+			/*std::cout << "Displaying Active Player File: \n";
+			for (const auto& progress : player.playthrough)
+			{
+				std::cout << progress << '\n';
+			}*/
+
+			break;
+		}
+		
+		}
+	}
+}
 

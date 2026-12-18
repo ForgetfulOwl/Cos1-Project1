@@ -2,6 +2,8 @@
 #include <string>
 #include <vector>
 #include <iostream>
+#include "Progression.h"
+
 
 namespace Menu
 {
@@ -15,11 +17,16 @@ namespace Menu
 
 	bool StartGame();
 
-	void StartTask(unsigned int userchoice);
-
 	bool TestOfFate();
 
 	std::vector<std::string> CleanText(const std::vector<std::string>& story);
 
+	void LoadFromFile(Progression& player);
+
+	void SaveToFile(Progression& player);
+
+	void FileMenu(Progression& player);
+
+	void ListSaveFiles();
 }
 

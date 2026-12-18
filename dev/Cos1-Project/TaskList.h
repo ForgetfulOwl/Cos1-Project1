@@ -20,27 +20,5 @@ class Task
 	
 	static void DisplayTaskList(unsigned int day);
 
-	
-
-	void IsCompleted();
-
-
-
-
-
 };
 
-//meant to hold all of the tasks created
-//class TaskList
-//{
-//private:
-//	//store tasks for user
-//	std::vector<Task> taskList;
-//
-//public:
-//
-//	void AddTask();
-//
-//	std::vector<Task> GetTasks() const;
-//
-//};
