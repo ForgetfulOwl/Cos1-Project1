@@ -10,15 +10,18 @@ int main()
 {
     srand(static_cast<unsigned int>(time(nullptr)));
 
+    //Loop variables to hold menus
     bool menuRunning = true;
     bool gameRunning = true;
-
     bool taskMenuRunningDay = false;
+
+    //variables to hold day count and task triggers
     unsigned int chapterMainTask = 0;
     bool dayTasksFinished = false;
     unsigned int dayNumber = 1;
     bool mainTaskTriggered = false;
 
+    //default object created each time the game is loaded
     Progression player;
 
     //Introduce the cinema, give a strange catch phrase that sounds alarming but also not.
@@ -35,6 +38,7 @@ int main()
         
     while (menuRunning)
     {
+        //Buffer the console window
         std::cout << std::string(3, '\n');
         Menu::DisplayMenu();
         int choice = Menu::GetMenuChoice(1, 4);
@@ -50,7 +54,7 @@ int main()
             taskMenuRunningDay = true;
 
             break;
-
+            //opens up the file menu to save and load
         case 2:  std::cout << "Choice 2 Was Selected\n";
             std::cout << std::string(15, '\n');
             Menu::FileMenu(player);
@@ -88,7 +92,7 @@ int main()
             {
                 if (Task::taskComplete[1] == true)
                 {
-                    std::cout << "This Task Has Already Been Completed. Choose Another Task." << std::endl;
+                    std::cout << "(This Task Has Already Been Completed. Choose Another Task.)" << std::endl;
                 }
                 else
                 {
@@ -178,22 +182,6 @@ int main()
         {
             menuRunning = true;
         }
-       
-       
-        
-        //TODO clean up all comments that arent needed
-        //TODO First day object to hold the day of the week and the time of day as a string
-
-        //TODO have task list of 4 tasks that start at 9pm in game.
-
-        //TODO have descriptions and interaction dialogue as task is progressed
-
-        //TODO Create Abnormal interaction that can randomly occur
-
-        //TODO create rules to follow
-
-        //TODO make rules accessible whenever
-
         
     }
 

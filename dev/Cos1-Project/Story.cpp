@@ -76,7 +76,7 @@ void Story::MeetStephanie()
 void Story::DisplayRules()
 {
 	std::cout << "Rules For The Kasper's Line Drive-in Cinema" << "\n------------------------------\n" << std::endl;
-	std::vector<std::string> rulesList = { "~~~When in the film storage room for any reason. Do not pay attention to the noises.", "If you see anything out of the corner of your eye in the room with you ignore it. Do not interact with it. Do not acknowledge it. It wants you to see it. Avoid this at all costs.\n", "~~~When changing a speaker box if the speaker malfunctions. Fix the issue as fast as you can.", " If the customer you are helping starts to lower there window and starts talking to you. Be respectful but be vague. Only answer questions they have about the cinema if you know the answer. Once the speaker is fixed tell the customer.", "**the roots have taken hold, You do not belong here**", "Leave immediately after doing this or the customer may leave there vehicle.\n", "~~~If a garbage bag starts moving for any reason when taking out the garbage.Call Roger over the radio and tell him.", " He will come to you with instructions follow these exactly as instructed or the thing in the bag will get out.\n" };
+	std::vector<std::string> rulesList = { "~~~When in the film storage room for any reason. Do not pay attention to the noises.", "If you see anything out of the corner of your eye in the room with you ignore it. Do not interact with it. Do not acknowledge it. It wants you to see it. Avoid this at all costs.\n", "~~~When changing a speaker box if the speaker malfunctions. Fix the issue as fast as you can.", " If the customer you are helping starts to lower there window and starts talking to you. Be respectful but be vague. Only answer questions they have about the cinema if you know the answer. Once the speaker is fixed tell the customer.", "**the roots have taken hold, You do not belong here**", "Leave immediately after doing this or the customer may leave there vehicle.\n", "~~~If a garbage bag starts moving for any reason when taking out the garbage.Call Roger over the radio and tell him.", " He will come to you with instructions follow these exactly as instructed or the thing in the bag will get out.\n", "\n\n(Dev Note: The Rules List is a good start and will grow as the in game days progress. When that gets implemented that is.)"};
 	
 	for (const auto& cleanStorySeg : rulesList)
 	{
@@ -94,7 +94,7 @@ void Story::DayInterruption(int day)
 	if (day == 1 && !taskCompleted)
 	{
 		std::cout << "After Reading The Rules" << "\n------------------------" << std::endl;
-		std::vector<std::string> afterTheRules = { "After reading the rules I felt a bead of sweat trail down my face. I froze in that moment staring at the paper in front of me. I did not know what to think. Although Stephanie had told me to follow these and that felt important. I still felt uncertain.", " Stephanie had shut the door to the projection booth and I knew what film I needed to collect. I reached the film storage room and reached out to twist the handle. Locked, I collected the ring of keys out of my pocket grabbing the key with the plastic tag on the handle that read storage.", "The door opened after and I stood in the doorway. I looked around the room but stopped myself before my eyes left the corner I had first looked at. I looked down and realized if the rules were true and that there was something in here it wants to get my attention and that meant it would try to somehow.", "The rule mentioned sound and movement and I didnt see anything or hear anything yet. I walked in and took in the surroundings. Cupboards and filing cabinets on the right wall and some boxes packed 3 high lined agaisnt the wall. The other side of the room had a shelf with films and some more boxes.", "The film Stephanie asked for would be around the corner and labeled in the 90s section. I noticed they labeled the movies by year. Maybe they had these organized this way for some event screenings or something they had hosted in the past.", "I walked around the corner and went to where the film would be. I needed to pull a box out of the corner cupboard and there it was. Just then I thought I heard something. (here is where something happens)"};
+		std::vector<std::string> afterTheRules = { "After reading the rules I felt a bead of sweat trail down my face. I froze in that moment staring at the paper in front of me. I did not know what to think. Although Stephanie had told me to follow these and that felt important. I still felt uncertain.", " Stephanie had shut the door to the projection booth and I knew what film I needed to collect. I reached the film storage room and reached out to twist the handle. Locked, I collected the ring of keys out of my pocket grabbing the key with the plastic tag on the handle that read storage.", "The door opened after and I stood in the doorway. I looked around the room but stopped myself before my eyes left the corner I had first looked at. I looked down and realized if the rules were true and that there was something in here it wants to get my attention and that meant it would try to somehow.", "The rule mentioned sound and movement and I didnt see anything or hear anything yet. I walked in and took in the surroundings. Cupboards and filing cabinets on the right wall and some boxes packed 3 high lined agaisnt the wall. The other side of the room had a shelf with films and some more boxes.", "The film Stephanie asked for would be around the corner and labeled in the 90s section. I noticed they labeled the movies by year. Maybe they had these organized this way for some event screenings or something they had hosted in the past.", "I walked around the corner and went to where the film would be. I needed to pull a box out of the corner cupboard and there it was. Just then I thought I heard something. \n\n(Dev note: At this point You would be given 3 - 4 dialogue multiple choice options with a scenario that changes based on your choices. Not implemented yet sadly)"};
 
 		
 		for (const auto& cleanStorySeg : afterTheRules)
@@ -120,7 +120,7 @@ bool Story::TakeOutGarbage(int day)
 	if (direction)
 	{
 		//Unlucky
-		interractionResult = "As i picked up the last garbage bag hanging it over my shoulder. I felt it move... That caught me off guard. I didnt know what to do at first.\n\n Before i could react the bag shook on my shoulder and i dropped it. It made a thud as it hit the ground. transfixed on the bag I watched it wrestle slightly with the plastic. (if i made the right choice than this is where things would happen)";
+		interractionResult = "As i picked up the last garbage bag hanging it over my shoulder. I felt it move... That caught me off guard. I didnt know what to do at first.\n\n Before i could react the bag shook on my shoulder and i dropped it. It made a thud as it hit the ground. transfixed on the bag I watched it wrestle slightly with the plastic. \n\n(Dev note: if this part was implemented... you would have to choose how you want to react to this part. worst case scenario something gets out of the bag... )";
 		std::cout << interractionResult << std::endl;
 		taskFinished = true;
 		saveResult = "Something Weird Happend";
@@ -166,7 +166,7 @@ bool Story::FixSpeakerBox(int day)
 	if (direction)
 	{
 		//Unlucky
-		std::cout << "The sound coming from the speaker suddenly went high pitch and the sound was piercing to my ears. Before I could unplug it the speaker popped giving off a small bit of smoke. Which was pretty alarming. The black car next to me rolled its window down...(if i made the right choice than this is where things would happen)" << std::endl;
+		std::cout << "The sound coming from the speaker suddenly went high pitch and the sound was piercing to my ears. Before I could unplug it the speaker popped giving off a small bit of smoke. Which was pretty alarming. The black car next to me rolled its window down...\n\n(Dev note: The person in the car is unsettling and asks Patrick personal questions only asking him about his friends his family where they are... if this person got out of the car. we'd all be in trouble)" << std::endl;
 		saveResult = "Something Weird Happend";
 		Story::resultOfChoiceMade = saveResult;
 		taskFinished = true;
@@ -205,13 +205,13 @@ bool Story::CheckWithCustomer(int day)
 		randomIssue = "car behind the customer is disturbing the peace and creating a loud disturbance";
 		randomAisle = "9";
 	}
-	std::cout << " check in with Roger, who had informed me over the radio a customer in aisle " << randomAisle << ". Is reporting a " << randomIssue << " Unsure what I was about to walk into. I made my way to that aisle. Weaving between the cars being cautious and courteous of other moviegoers. The customer put there hand out of there driver side window. I'm guessing they saw I was coming and they waved me over." << std::endl;
+	std::cout << " checking in with Roger, who had informed me over the radio a customer in aisle " << randomAisle << ". Is reporting a " << randomIssue << " Unsure what I was about to walk into.\n I made my way to that aisle. Weaving between the cars being cautious and courteous of other moviegoers. The customer put there hand out of there driver side window. I'm guessing they saw I was coming and they waved me over.\n" << std::endl;
 
 	bool direction = Menu::TestOfFate();
 	if (direction)
 	{
 		//Unlucky
-		std::cout << "Approaching the customer I had an Imediate feeling of dread wash over me. Something was horribly wrong. I noticed it almost to late. The customers hand was wrong. It had more fingers than any human could possibly have on one hand. I counted 12 before the hand disappeared behind the window as the window rolled up. (Insert big scary thing to decide)" << std::endl;
+		std::cout << "Approaching the customer I had an Imediate feeling of dread wash over me. Something was horribly wrong. I noticed it almost to late. The customers hand was wrong. It had more fingers than any human could possibly have on one hand. I counted 12 before the hand disappeared behind the window as the window rolled up. \n\n(Dev note: At this part Patrick will radio this in and become panicked. Because everyone on the radio can be heard responding at once...)" << std::endl;
 		saveResult = "Something Weird Happend";
 		Story::resultOfChoiceMade = saveResult;
 		taskFinished = true;
@@ -252,19 +252,19 @@ bool Story::StorageRoomEncounter()
 	switch (decision)
 	{
 		case 1:
-			std::cout << "You chose the best choice of action";
+			std::cout << "You chose the best choice of action. (Dev note: Yes its pretty obvious but.... spoiler it will turn out to be Roger. but you didnt know that...";
 			interruptionFinished = true;
 			Encounter = false;
 			//story good response
 			break;
 		case 2:
-			std::cout << "Your choice may put you in danger.";
+			std::cout << "Your choice may put you in danger. (Dev note: although this isnt a bad choice necessarily and does not break the rule. It starts a series of events in the storage room...";
 			interruptionFinished = true;
 			Encounter = false;
 			//bad response
 			break;
 		case 3:
-			std::cout << "Your choice of action could not be completed. Something closed the door... ";
+			std::cout << "Your choice of action could not be completed. Something closed the door... (Dev note: At this point the thing in there with Patrick knows its been acknowledged if your running for the door after hearing it... ";
 			interruptionFinished = true;
 			Encounter = false;
 			//worst response
@@ -284,6 +284,7 @@ bool Story::StorageRoomEncounter()
 bool Story::FinishFirstDay()
 {
 	bool dayOnefinished = false;
+	std::cout << "Finishing The First Day" << "\n-------------------------" << std::endl;
 	std::vector<std::string> finishFirstDay = { "\tJeremy appeared behind me and tapped on my shoulder as I was watching the movie. Hey Patrick good job today! Roger is in the office and wants to see you. were going to start Egress shortly and start sending these people home.", " He reached out and handed me a snickers. I thanked Jeremy and asked him if tonight went as well as it should have. Unsure of what I meant Jeremy looked at me with a slight confusion. The list, the rules list. What and why do we have to use and follow these? I dont even know if I broke any or.", " Jeremy stopped me and said - Patrick the rules are here for a reason.I dont doubt they sound confusing and as long as you responded to each correctly everything will be ok. (What does that mean Jeremy ? ) I asked him.What happens if a rule is broken ?", "He repsonded.we have small problems that come up and are dealt with.nothing we here at Kasper's Line Drive-in Cinema cant handle. Rest assured.", "That response left me feeling weird and not entierly convinced.He gave me a pat on the shoulder before walking off towards the projection booth.Well I guess thats that.I went over to the office to meet with Roger." };
 
 	for (const auto& cleanStorySeg : finishFirstDay)
@@ -304,7 +305,7 @@ bool Story::FinishFirstDay()
 
 	Menu::Pause();
 	//Construct a successful day then add a specific list for things
-	std::cout << "if you see this Congrats! you have finished the first day of the game\n\n. From this point on the rest of the game is in development and currently incomplete.\t I will tell you this: Patrick has decided to return to the cinema tomorrow night... \n\nAfter how the night went he realized he couldint leave till he had another job. \nWhile he looked during the day he will return... " << std::endl;
+	std::cout << "if you see this Congrats! you have finished the first day of the game.\n\n From this point on the rest of the game is in development and currently incomplete.\t I will tell you this: Patrick has decided to return to the cinema tomorrow night... \n\nAfter how the night went he realized he couldint leave till he had another job. \nWhile he started looking for another job during the day he will return... " << std::endl;
 	dayOnefinished = true;
 
 	return dayOnefinished;
