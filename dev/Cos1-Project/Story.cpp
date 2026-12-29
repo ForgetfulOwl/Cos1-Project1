@@ -79,12 +79,13 @@ void Story::MeetStephanie()
 void Story::DisplayRules()
 {
 	std::cout << "Rules For The Kasper's Line Drive-in Cinema" << "\n------------------------------\n" << std::endl;
-	std::vector<std::string> rulesList = { "~~~When in the film storage room for any reason. Do not pay attention to the noises.", "If you see anything out of the corner of your eye in the room with you ignore it. Do not interact with it. Do not acknowledge it. It wants you to see it. Avoid this at all costs.\n", "~~~When changing a speaker box if the speaker malfunctions. Fix the issue as fast as you can.", " If the customer you are helping starts to lower there window and starts talking to you. Be respectful but be vague. Only answer questions they have about the cinema if you know the answer. Once the speaker is fixed tell the customer.", "**the roots have taken hold, You do not belong here**", "Leave immediately after doing this or the customer may leave there vehicle.\n", "~~~If a garbage bag starts moving for any reason when taking out the garbage.Call Roger over the radio and tell him.", " He will come to you with instructions follow these exactly as instructed or the thing in the bag will get out.\n", "\n\n(Dev Note: The Rules List is a good start and will grow as the in game days progress. When that gets implemented that is.)"};
+	std::vector<std::string> rulesList = { "~~~When in the film storage room for any reason. Do not pay attention to the noises.", "If you see anything out of the corner of your eye in the room with you ignore it. Do not interact with it. Do not acknowledge it. It wants you to see it. Avoid this at all costs.\n\n", "~~~When changing a speaker box if the speaker malfunctions. Fix the issue as fast as you can.", " If the customer you are helping starts to lower there window and starts talking to you. Be respectful but be vague. Only answer questions they have about the cinema if you know the answer. Once the speaker is fixed tell the customer.", "**the roots have taken hold, You do not belong here**", "Leave immediately after doing this or the customer may leave there vehicle.\n\n", "~~~If a garbage bag starts moving for any reason when taking out the garbage.Call Roger over the radio and tell him.", " He will come to you with instructions follow these exactly as instructed or the thing in the bag will get out.\n", "\n\n(Dev Note: The Rules List is a good start and will grow as the in game days progress. When that gets implemented that is.)"};
 	
 	rulesList = Menu::CleanText(rulesList);
 	for (const auto& cleanStorySeg : rulesList)
 	{
 		std::cout << cleanStorySeg << "\n";
+	
 	}
 	std::cout << "\n-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~\n" << "\n\n(Press Enter To Continue)";
 	Menu::Pause();

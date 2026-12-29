@@ -15,6 +15,7 @@ namespace fs = std::filesystem;
 
 void Menu::DisplayMenu()
 {
+	Menu::ScreenBuffer();
 	std::cout << "Your Just In Time. What'll It Be Today?\n" << "-----------------------------------" << std::endl;
 
 	std::cout << "1) Start Your Shift\n\n" << "2) Save or Load File\n\n" << "3) See Choices Made \n\n" << "4) I'm Not Staying Tonight! (Exit)\n" << std::endl;
@@ -82,9 +83,9 @@ void Menu::Pause()
 
 		if (dummy == "")
 		{
+			
 			std::cout << "-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~\n";
 			ScreenBuffer();
-			std::cout << "-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~\n";
 			Pause = false;
 		}
 

@@ -31,6 +31,7 @@ int main()
 
     std::cout << welcomeMessage << "\n\n" << "\t\t~~~~~" << cinemaCatchPhrase << "~~~~~" << "\n\n(Press Enter To Start)" << std::endl;
     std::getline(std::cin,dummy);
+    std::cout << std::string(3, '\n');
 
     while (gameRunning)
     {
@@ -39,7 +40,7 @@ int main()
     while (menuRunning)
     {
         //Buffer the console window
-        std::cout << std::string(3, '\n');
+       
         Menu::DisplayMenu();
         int choice = Menu::GetMenuChoice(1, 4);
 
@@ -79,9 +80,9 @@ int main()
                    std::cout << "When taking on the task of: ";
                    std::cout << progress << '\n';
                 }
-                
-                Menu::Pause();
+               
             }
+            Menu::Pause();
             break;
 
         case 4: std::cout << "Choice 4 Was Selected\n";
