@@ -61,7 +61,27 @@ int main()
             std::cout << welcomeMessage << "\n\n" << "\t\t~~~~~" << cinemaCatchPhrase << "~~~~~" << std::endl;
             break;
 
-        case 3: std::cout << "Choice 3 Was Selected\n";
+        case 3: std::cout << "Choice 3 Was Selected\n\n";
+
+            Menu::ScreenBuffer();
+
+            if (player.playthrough.empty())
+            {
+                std::cout << "\nNo Story Progress To Display\nReturning To Menu...";
+            }
+
+            else
+            {
+
+                std::cout << "Displaying Active Player File: \n\n";
+                for (const auto& progress : player.playthrough)
+                {
+                   std::cout << "When taking on the task of: ";
+                   std::cout << progress << '\n';
+                }
+                
+                Menu::Pause();
+            }
             break;
 
         case 4: std::cout << "Choice 4 Was Selected\n";

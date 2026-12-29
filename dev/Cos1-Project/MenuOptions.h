@@ -27,6 +27,6 @@ namespace Menu
 
 	void FileMenu(Progression& player);
 
-	void ListSaveFiles();
+	bool ListSaveFiles();
 }
 

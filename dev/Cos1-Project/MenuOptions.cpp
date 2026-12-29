@@ -17,7 +17,7 @@ void Menu::DisplayMenu()
 {
 	std::cout << "Your Just In Time. What'll It Be Today?\n" << "-----------------------------------" << std::endl;
 
-	std::cout << "1) Start Your Shift\n\n" << "2) Save or Load File\n\n" << "3) See Choices Made (Not Implemented Yet)\n\n" << "4) I'm Not Staying Tonight! (Exit)\n" << std::endl;
+	std::cout << "1) Start Your Shift\n\n" << "2) Save or Load File\n\n" << "3) See Choices Made \n\n" << "4) I'm Not Staying Tonight! (Exit)\n" << std::endl;
 
 }
 
@@ -82,6 +82,7 @@ void Menu::Pause()
 
 		if (dummy == "")
 		{
+			std::cout << "-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~\n";
 			ScreenBuffer();
 			std::cout << "-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~\n";
 			Pause = false;
@@ -226,7 +227,7 @@ void Menu::SaveToFile(Progression& player)
 
 	if (player.playthrough.empty())
 	{
-		std::cout << "No Progression Available To Save";
+		std::cout << "No Progression Available To Save\n";
 		return;
 	}
 
@@ -250,7 +251,7 @@ void Menu::SaveToFile(Progression& player)
 
 }
 
-void Menu::ListSaveFiles()
+bool Menu::ListSaveFiles()
 {
 	std::string path = "./SaveFiles";
 	fs::path filePath = path;
@@ -268,8 +269,11 @@ void Menu::ListSaveFiles()
 	}
 		if (foundSaveFile == false)
 		{
-			std::cout << "No Save Files Found" << std::endl;
+			std::cout << "\nNo Save Files Found!\n" << std::endl;
+			Menu::Pause();
 		}
+
+		return foundSaveFile;
 }
 
 void Menu::FileMenu(Progression& player)
@@ -295,8 +299,8 @@ void Menu::FileMenu(Progression& player)
 
 		case 2:
 		{
-			Menu::ListSaveFiles();
-			Menu::LoadFromFile(player);
+			if (Menu::ListSaveFiles())
+			{ Menu::LoadFromFile(player); }
 			break;
 		}
 
@@ -311,11 +315,7 @@ void Menu::FileMenu(Progression& player)
 		case 4:
 		{
 			player.ClearPlayer();
-			/*std::cout << "Displaying Active Player File: \n";
-			for (const auto& progress : player.playthrough)
-			{
-				std::cout << progress << '\n';
-			}*/
+			
 
 			break;
 		}
