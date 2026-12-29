@@ -146,7 +146,7 @@ std::vector<std::string> Menu::CleanText(const std::vector<std::string>& story)
 		
 			if (linelength + word.length() + 1 > maxLineLength)
 			{
-				wrappedParagraph += "\n\n";
+				wrappedParagraph += "\n";
 				linelength = 0;
 			}
 			wrappedParagraph += word;

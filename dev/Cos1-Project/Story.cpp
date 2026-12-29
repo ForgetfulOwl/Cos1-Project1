@@ -14,6 +14,7 @@ void Story::LoadPrologue()
 	std::vector<std::string> prologue =
 	{ "Hello, my name is Patrick. I live in Wellsprings, Pennsylvania. It's not a small town, but it's not a big one either. We have a little bit of everything here. A coffee shop, a few diners and restaurants. We even had a new restaurant open recently advertising sushi and teriyaki. ", "I'm getting carried away. Let me tell you a story. As spring was drawing to a close and summer was right around the corner, I needed to find another job.", "I had recently been let go from my position as a night guard. The pay was good and I enjoyed the work. Even though I spent most nights sitting in an office or walking the same route, it suited me just fine.", "Unfortunately, it didn't last.The company went under, and I found myself without a job. Then I saw an ad in the local newspaper for Kasper's Line Drive-In Cinema.", "CINEMA ATTENDANT NEEDED.", "I'd seen the ad plenty of times before but never thought much of it.This time was different.", "So I picked up the phone and called.What's the worst that could happen?" };
 	
+	prologue = Menu::CleanText(prologue);
 	for (const auto& cleanStorySeg : prologue)
 	{
 		std::cout << cleanStorySeg << "\n\n";
@@ -29,6 +30,7 @@ void Story::LoadIntro()
 	std::cout << "Intro" << "\n-------------------------" << std::endl;
 	std::vector<std::string> intro = { "The phone call went suprisingly well. I talked to a man named Roger and after a short interview about previous experience and some other typical interview questions he asked me to come to the cinema tonight. I pulled into the parking lot near the small office next to the theater. A man opened the door to the office and greeted me.", "Welcome to the theater Patrick, have you been to the theater before?  I told him I've seen a few movies when I was a kid and the big screen had amazed me and left me with good memories with my parents and friends. Delighted with my response he smiled and said thats great to hear! You'll learn to love this place.", "Here is your uniform, hope it fits well and here is the keys for the projector room and storage shed should you need to do any maintenance or grab anything for the projectionist or office. We have a good list of movies showing tonight and we dont normally have any troublesome guests.That being said, You'll mostly be taking care of our guests and any small tasks that come up as the night goes on. Youll find Jeremy in the office he'll give you your first task.Welcome to the theater Patrick.", " I felt excited, the theater is almost as I remembered it.The lot was large enough to hold nearly a hundred cars.The big screen looked weatherd and worn, but still stood as a sturdy monument. The area surrounding the theater is a forest to the north just past the big screen.An openning to the east of the forest showed farm land and open fields.", "The main office was off of a side road just short the local main street.Across the entry road is a river called Willows River.People in town shortened it down and just call it the willows. After collecting my uniform, a flashlight, and a radio.I walked to the office" };
 	
+	intro = Menu::CleanText(intro);
 	for (const auto& cleanStorySeg : intro)
 	{
 		std::cout << cleanStorySeg << "\n\n";
@@ -45,6 +47,7 @@ void Story::TalkWithJeremy()
 	//starts the game and gives the rules the first time followed by tasks for the night
 	std::vector<std::string> talkwithjeremy = { "After a short walk to the office. I found Jeremy pouring a cup of coffee for himself. He noticed me enter the office and introduced himself. Hello you must be Patrick.", "For today we have a few tasks for you, including cleaning up trash left in the 5th aisle, tightening a loose speaker fixture in aisle 2, and helping Stephanie load movies into the projectior after each movie finishes.", "After handing me a printed paper list.I Thanked him and walked out of the office closing the door behind me. Ok Lets Do This, I told myself as I watched customer vehicles lined up outside the entry gate slowly start filing in.\n\n\t The Night Has Started..." };
 
+	talkwithjeremy = Menu::CleanText(talkwithjeremy);
 	for (const auto& cleanStorySeg : talkwithjeremy)
 	{
 		std::cout << cleanStorySeg << "\n\n";
@@ -63,7 +66,7 @@ void Story::MeetStephanie()
 	//TODO Needs more story and something happening
 	std::vector<std::string> prompt = {"Just as i finished my first break. Stephanie called for me over the radio. I haven't met her yet I realized. I picked up and She called me to the projection room and said she had a job for me.", "At the time the movie playing had stopped for an intermission. Giving Stephanie time for a break. She stepped out of the booth and said hi you must be Patrick as she reached out for a handshake. I replied yes, what did you need help with? accepting her handshake. She had a firm grip which suprised me.", "Stephanie said I need you to grab a film out of the storage. I said sure and started heading to the storage room. Before I got a few steps away stephanie stopped me and asked if I had read the rules. I turned and asked if she had meant the task list Roger gave me. Holding it up to show her, she said look at the back.", "I flipped it over and noticed the weird list on the back. Make sure you follow those rules and especially the one for when you get to the storage room. If you have not read them yet take a minute to read them and pay special attention to them. The intermission is for another 30 minutes have the film back here before then. I nodded and sat at a bench near the booth. "};
 	
-	
+	prompt = Menu::CleanText(prompt);
 	for (const auto& cleanText : prompt)
 	{
 		std::cout << cleanText << "\n\n";
@@ -78,6 +81,7 @@ void Story::DisplayRules()
 	std::cout << "Rules For The Kasper's Line Drive-in Cinema" << "\n------------------------------\n" << std::endl;
 	std::vector<std::string> rulesList = { "~~~When in the film storage room for any reason. Do not pay attention to the noises.", "If you see anything out of the corner of your eye in the room with you ignore it. Do not interact with it. Do not acknowledge it. It wants you to see it. Avoid this at all costs.\n", "~~~When changing a speaker box if the speaker malfunctions. Fix the issue as fast as you can.", " If the customer you are helping starts to lower there window and starts talking to you. Be respectful but be vague. Only answer questions they have about the cinema if you know the answer. Once the speaker is fixed tell the customer.", "**the roots have taken hold, You do not belong here**", "Leave immediately after doing this or the customer may leave there vehicle.\n", "~~~If a garbage bag starts moving for any reason when taking out the garbage.Call Roger over the radio and tell him.", " He will come to you with instructions follow these exactly as instructed or the thing in the bag will get out.\n", "\n\n(Dev Note: The Rules List is a good start and will grow as the in game days progress. When that gets implemented that is.)"};
 	
+	rulesList = Menu::CleanText(rulesList);
 	for (const auto& cleanStorySeg : rulesList)
 	{
 		std::cout << cleanStorySeg << "\n";
@@ -96,7 +100,7 @@ void Story::DayInterruption(int day)
 		std::cout << "After Reading The Rules" << "\n------------------------" << std::endl;
 		std::vector<std::string> afterTheRules = { "After reading the rules I felt a bead of sweat trail down my face. I froze in that moment staring at the paper in front of me. I did not know what to think. Although Stephanie had told me to follow these and that felt important. I still felt uncertain.", " Stephanie had shut the door to the projection booth and I knew what film I needed to collect. I reached the film storage room and reached out to twist the handle. Locked, I collected the ring of keys out of my pocket grabbing the key with the plastic tag on the handle that read storage.", "The door opened after and I stood in the doorway. I looked around the room but stopped myself before my eyes left the corner I had first looked at. I looked down and realized if the rules were true and that there was something in here it wants to get my attention and that meant it would try to somehow.", "The rule mentioned sound and movement and I didnt see anything or hear anything yet. I walked in and took in the surroundings. Cupboards and filing cabinets on the right wall and some boxes packed 3 high lined agaisnt the wall. The other side of the room had a shelf with films and some more boxes.", "The film Stephanie asked for would be around the corner and labeled in the 90s section. I noticed they labeled the movies by year. Maybe they had these organized this way for some event screenings or something they had hosted in the past.", "I walked around the corner and went to where the film would be. I needed to pull a box out of the corner cupboard and there it was. Just then I thought I heard something. \n\n(Dev note: At this point You would be given 3 - 4 dialogue multiple choice options with a scenario that changes based on your choices. Not implemented yet sadly)"};
 
-		
+		afterTheRules = Menu::CleanText(afterTheRules);
 		for (const auto& cleanStorySeg : afterTheRules)
 		{
 			std::cout << cleanStorySeg << "\n\n";
@@ -287,6 +291,7 @@ bool Story::FinishFirstDay()
 	std::cout << "Finishing The First Day" << "\n-------------------------" << std::endl;
 	std::vector<std::string> finishFirstDay = { "\tJeremy appeared behind me and tapped on my shoulder as I was watching the movie. Hey Patrick good job today! Roger is in the office and wants to see you. were going to start Egress shortly and start sending these people home.", " He reached out and handed me a snickers. I thanked Jeremy and asked him if tonight went as well as it should have. Unsure of what I meant Jeremy looked at me with a slight confusion. The list, the rules list. What and why do we have to use and follow these? I dont even know if I broke any or.", " Jeremy stopped me and said - Patrick the rules are here for a reason.I dont doubt they sound confusing and as long as you responded to each correctly everything will be ok. (What does that mean Jeremy ? ) I asked him.What happens if a rule is broken ?", "He repsonded.we have small problems that come up and are dealt with.nothing we here at Kasper's Line Drive-in Cinema cant handle. Rest assured.", "That response left me feeling weird and not entierly convinced.He gave me a pat on the shoulder before walking off towards the projection booth.Well I guess thats that.I went over to the office to meet with Roger." };
 
+	finishFirstDay = Menu::CleanText(finishFirstDay);
 	for (const auto& cleanStorySeg : finishFirstDay)
 	{
 		std::cout << cleanStorySeg << "\n\n\t";
@@ -296,9 +301,10 @@ bool Story::FinishFirstDay()
 	Menu::Pause();
 		
 		
-	std::vector<std::string> firstDayFinisedTalkWithRoger = { "\tWalking through the office side door Roger was in the small office around the corner from the front counter where cinema customer service was located.Hey Patrick it looks like you had a good day out there.Your all in one piece. (Yea The snickers helped put me back together ha.) I responded Yeah it was not what I expected and the time went by kind of slow.Roger said That feeling is kind of natural here.", " The cinema kind of gives you a feeling you've stepped into another world sometimes.He started staring into the corner of the room before his attention snapped back to me.Either way good job today we'll see you same time tomrrow have a good rest you'll need it. (Yeah sleep should come easy enough now if im not tired enough from what today has been)", " I thanked Roger and left after receiving a firmhandshake and a starting bonus.That was a welcomed suprise and put me a tad bit more at ease.I got in my car took off my radio and tools and such put it in the back seat for now.Ill get a bag or something for it later. I Turned the car on and went home...  " };
+	std::vector<std::string> firstDayFinishedTalkWithRoger = { "\tWalking through the office side door Roger was in the small office around the corner from the front counter where cinema customer service was located.Hey Patrick it looks like you had a good day out there.Your all in one piece. (Yea The snickers helped put me back together ha.) I responded Yeah it was not what I expected and the time went by kind of slow.Roger said That feeling is kind of natural here.", " The cinema kind of gives you a feeling you've stepped into another world sometimes.He started staring into the corner of the room before his attention snapped back to me.Either way good job today we'll see you same time tomrrow have a good rest you'll need it. (Yeah sleep should come easy enough now if im not tired enough from what today has been)", " I thanked Roger and left after receiving a firmhandshake and a starting bonus.That was a welcomed suprise and put me a tad bit more at ease.I got in my car took off my radio and tools and such put it in the back seat for now.Ill get a bag or something for it later. I Turned the car on and went home...  " };
 
-	for (const auto& cleanStorySeg : firstDayFinisedTalkWithRoger)
+	firstDayFinishedTalkWithRoger = Menu::CleanText(firstDayFinishedTalkWithRoger);
+	for (const auto& cleanStorySeg : firstDayFinishedTalkWithRoger)
 	{
 		std::cout << cleanStorySeg << "\n\n\t";
 	}
