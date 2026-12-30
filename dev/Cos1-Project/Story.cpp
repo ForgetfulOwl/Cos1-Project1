@@ -118,15 +118,19 @@ bool Story::TakeOutGarbage(int day)
 {
 	std::cout << "Take Out the Garbage" << "\n-------------------------" << std::endl;
 	bool taskFinished = false;
-	std::cout << "start collecting the garbage bags from the concession stand, the nearby picnic tables, and the restrooms. Bringing each bag to the dumpster behind the main office building.\n\n ";
+	std::cout << "As I started collecting the garbage bags from the concession stands, the nearby picnic tables, and the restrooms. Bringing each bag to the dumpster behind the main office building.\n\n ";
 	bool direction = Menu::TestOfFate();
 	std::string interractionResult;
 	std::string saveResult;
 	if (direction)
 	{
 		//Unlucky
-		interractionResult = "As i picked up the last garbage bag hanging it over my shoulder. I felt it move... That caught me off guard. I didnt know what to do at first.\n\n Before i could react the bag shook on my shoulder and i dropped it. It made a thud as it hit the ground. transfixed on the bag I watched it wrestle slightly with the plastic. \n\n(Dev note: if this part was implemented... you would have to choose how you want to react to this part. worst case scenario something gets out of the bag... )";
+		interractionResult = "As I picked up the last garbage bag hanging it over my shoulder. I felt it move... That caught me off guard. I didnt know what to do at first.\n\n Before i could react the bag shook on my shoulder and i dropped it. It made a thud as it hit the ground. transfixed on the bag I watched it wrestle slightly with the plastic.";
+
+			/*"\n\n(Dev note: if this part was implemented... you would have to choose how you want to react to this part. worst case scenario something gets out of the bag... )"*/;
+
 		std::cout << interractionResult << std::endl;
+		std::cout << "\n\nTaking a moment to think what to do next. I noticed the ";
 		taskFinished = true;
 		saveResult = "Something Weird Happend";
 		Story::resultOfChoiceMade = saveResult;

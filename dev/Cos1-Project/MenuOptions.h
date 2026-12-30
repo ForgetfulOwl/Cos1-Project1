@@ -7,7 +7,7 @@
 
 namespace Menu
 {
-	void DisplayMenu();
+	void DisplayMainMenu();
 
 	unsigned int GetMenuChoice(unsigned int min, unsigned int max);
 
@@ -28,5 +28,7 @@ namespace Menu
 	void FileMenu(Progression& player);
 
 	bool ListSaveFiles();
+
+	void DisplayCrisisMenu(unsigned int dayNum, unsigned int taskNum);
 }
 

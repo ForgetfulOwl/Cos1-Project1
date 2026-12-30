@@ -15,6 +15,12 @@ class Task
 	//gives wether or not the task is done 
 	static std::vector<bool> taskComplete;
 
+	std::vector<std::string> taskChoicesPart1 = {"1) "};
+
+	std::vector<std::string> taskChoicesPart2 = {};
+
+	std::vector<std::string> taskChoicesPart3 = {};
+
 
 	////Getter
 	

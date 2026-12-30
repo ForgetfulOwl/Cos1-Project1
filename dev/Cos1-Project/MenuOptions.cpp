@@ -13,7 +13,7 @@
 
 namespace fs = std::filesystem;
 
-void Menu::DisplayMenu()
+void Menu::DisplayMainMenu()
 {
 	Menu::ScreenBuffer();
 	std::cout << "Your Just In Time. What'll It Be Today?\n" << "-----------------------------------" << std::endl;
@@ -275,6 +275,11 @@ bool Menu::ListSaveFiles()
 		}
 
 		return foundSaveFile;
+}
+
+void Menu::DisplayCrisisMenu(unsigned int dayNum, unsigned int taskNum)
+{
+	//takes a task object and unloads it here. 
 }
 
 void Menu::FileMenu(Progression& player)

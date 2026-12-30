@@ -41,7 +41,7 @@ int main()
     {
         //Buffer the console window
        
-        Menu::DisplayMenu();
+        Menu::DisplayMainMenu();
         int choice = Menu::GetMenuChoice(1, 4);
 
         switch (choice)
